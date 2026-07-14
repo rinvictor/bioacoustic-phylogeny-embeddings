@@ -1,0 +1,41 @@
+MIT License
+
+Copyright (c) 2026 Victor Rincon
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+Note on scope: this MIT license covers the CODE in this repository (all `.py`,
+`.sh`, and build scripts).
+
+The MANUSCRIPT and associated non-code content — the preprint (`preprint_EN.md`,
+`preprint_EN.tex`, `preprint_EN.pdf`), the supplementary tables (`table_S1.md`,
+`table_S2.md`), the figures under `figures_en/`, and the derived data under
+`embeddings/`, `meta/`, `birds/embeddings/`, `birds/meta/`, and `birds/jetz/` —
+are released under the Creative Commons Attribution 4.0 International
+license (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+
+Third-party materials retain their original licenses:
+- Watkins Marine Mammal Sound Database recordings: Woods Hole Oceanographic
+  Institution terms.
+- xeno-canto bird recordings: Creative Commons licenses per individual clip
+  (see BirdCLEF 2023 metadata).
+- Jetz et al. (2012) posterior trees: from birdtree.org, credit to the
+  original authors.

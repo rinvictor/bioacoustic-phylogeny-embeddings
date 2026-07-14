@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Phylogenetic signal in marine mammal and bird vocalizations captured by audio foundation models: the limited benefit of domain-specific pretraining"
+authors:
+  - family-names: "Rincon"
+    given-names: "Victor"
+    email: "rinvictor@gmail.com"
+    affiliation: "Independent Researcher"
+type: article
+year: 2026
+license: MIT
+license-url: "https://opensource.org/licenses/MIT"
+url: "https://github.com/rinvictor/bioacoustic-phylogeny-embeddings"
+abstract: >
+  We test whether large pretrained audio models recover phylogenetic signal in
+  animal vocalizations, using Mantel tests across 32 marine mammal species
+  (Watkins Marine Mammal Sound Database) and, as a cross-taxon replication,
+  20 bird species (BirdCLEF 2023 / xeno-canto, with the Jetz et al. 2012
+  phylogeny). Foundation-model embeddings (CLAP, AST, BEATs-bio) recover
+  strong phylogenetic signal within cetaceans (r near 0.8) and in birds
+  (r near 0.55), while MFCC features barely do. Domain-specific pretraining
+  (BEATs-bio, BirdNET) does not improve signal recovery over general-purpose
+  audio models.
+keywords:
+  - bioacoustics
+  - phylogenetic signal
+  - foundation models
+  - Mantel test
+  - cetaceans
+  - pinnipeds
+  - birds
+  - BirdNET
+  - CLAP
+  - BEATs
+  - audio embeddings

@@ -1,0 +1,48 @@
+job_id: tree-pruner-aefa9b6c-7691-4fda-9217-83c975598f57
+email: victor.rincon@vexcelgroup.com
+tree_base: birdtree
+tree_set: HackettStage2Full
+sample_size: 100
+names: [Accipiter tachiro, Actophilornis africanus, Bycanistes subcylindricus, Nectarinia
+    amethystina, Chrysococcyx cupreus, Elminia longicauda, Haliaeetus vocifer, Hirundo
+    rustica, Tockus nasutus, Merops persicus, Motacilla aguimp, Muscicapa adusta,
+  Oriolus larvatus, Ploceus baglafecht, Streptopelia decipiens, Terpsiphone viridis,
+  Treron calvus, Turdus olivaceus, Turdus pelios, Turdus tephronotus]
+sample_trees: [HackettStage2Full_2714.tre, HackettStage2Full_2457.tre, HackettStage2Full_5730.tre,
+  HackettStage2Full_4566.tre, HackettStage2Full_5181.tre, HackettStage2Full_3837.tre,
+  HackettStage2Full_2482.tre, HackettStage2Full_5618.tre, HackettStage2Full_9329.tre,
+  HackettStage2Full_0500.tre, HackettStage2Full_0333.tre, HackettStage2Full_8271.tre,
+  HackettStage2Full_6691.tre, HackettStage2Full_3263.tre, HackettStage2Full_9544.tre,
+  HackettStage2Full_5107.tre, HackettStage2Full_5946.tre, HackettStage2Full_8890.tre,
+  HackettStage2Full_9900.tre, HackettStage2Full_3643.tre, HackettStage2Full_9523.tre,
+  HackettStage2Full_2058.tre, HackettStage2Full_7448.tre, HackettStage2Full_7291.tre,
+  HackettStage2Full_7663.tre, HackettStage2Full_8593.tre, HackettStage2Full_7273.tre,
+  HackettStage2Full_8738.tre, HackettStage2Full_1713.tre, HackettStage2Full_7907.tre,
+  HackettStage2Full_9039.tre, HackettStage2Full_6290.tre, HackettStage2Full_8052.tre,
+  HackettStage2Full_2377.tre, HackettStage2Full_4567.tre, HackettStage2Full_6781.tre,
+  HackettStage2Full_4476.tre, HackettStage2Full_6040.tre, HackettStage2Full_9131.tre,
+  HackettStage2Full_7466.tre, HackettStage2Full_8537.tre, HackettStage2Full_3028.tre,
+  HackettStage2Full_9530.tre, HackettStage2Full_6680.tre, HackettStage2Full_3185.tre,
+  HackettStage2Full_4162.tre, HackettStage2Full_8236.tre, HackettStage2Full_8474.tre,
+  HackettStage2Full_6802.tre, HackettStage2Full_7934.tre, HackettStage2Full_5080.tre,
+  HackettStage2Full_1834.tre, HackettStage2Full_2509.tre, HackettStage2Full_4614.tre,
+  HackettStage2Full_0181.tre, HackettStage2Full_0183.tre, HackettStage2Full_4326.tre,
+  HackettStage2Full_1044.tre, HackettStage2Full_3599.tre, HackettStage2Full_4297.tre,
+  HackettStage2Full_2233.tre, HackettStage2Full_0703.tre, HackettStage2Full_1415.tre,
+  HackettStage2Full_7688.tre, HackettStage2Full_0410.tre, HackettStage2Full_2102.tre,
+  HackettStage2Full_5462.tre, HackettStage2Full_7919.tre, HackettStage2Full_6677.tre,
+  HackettStage2Full_6473.tre, HackettStage2Full_7577.tre, HackettStage2Full_7556.tre,
+  HackettStage2Full_9411.tre, HackettStage2Full_9952.tre, HackettStage2Full_2745.tre,
+  HackettStage2Full_9114.tre, HackettStage2Full_3027.tre, HackettStage2Full_9084.tre,
+  HackettStage2Full_8197.tre, HackettStage2Full_1144.tre, HackettStage2Full_0251.tre,
+  HackettStage2Full_2179.tre, HackettStage2Full_5506.tre, HackettStage2Full_6494.tre,
+  HackettStage2Full_1798.tre, HackettStage2Full_7394.tre, HackettStage2Full_2272.tre,
+  HackettStage2Full_9398.tre, HackettStage2Full_6375.tre, HackettStage2Full_0944.tre,
+  HackettStage2Full_7837.tre, HackettStage2Full_9123.tre, HackettStage2Full_2184.tre,
+  HackettStage2Full_0479.tre, HackettStage2Full_6629.tre, HackettStage2Full_7980.tre,
+  HackettStage2Full_7321.tre, HackettStage2Full_1616.tre, HackettStage2Full_3304.tre,
+  HackettStage2Full_9717.tre]
+status: CREATED
+created_at: "2026-07-01T06:42:23Z"
+completed_at: ""
+bad_names: {}

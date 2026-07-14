@@ -1,0 +1,123 @@
+{
+  "n_species": 20,
+  "n_clips": 607,
+  "orders": [
+    "Accipitriformes",
+    "Bucerotiformes",
+    "Charadriiformes",
+    "Columbiformes",
+    "Coraciiformes",
+    "Cuculiformes",
+    "Passeriformes"
+  ],
+  "phylo_range": [
+    9.372240022246153,
+    82.85446467500259
+  ],
+  "models": {
+    "mfcc": {
+      "label": "MFCC",
+      "dim": "102d",
+      "r_full": 0.21036627728394042,
+      "p_full": 0.0293,
+      "r2_pct": 4.42539706183037,
+      "r_passeriformes": -0.05320520036128825,
+      "p_passeriformes": 0.6366
+    },
+    "ast": {
+      "label": "AST",
+      "dim": "768d",
+      "r_full": 0.548954474407236,
+      "p_full": 0.0001,
+      "r2_pct": 30.135101497172474,
+      "r_passeriformes": 0.21755090715518915,
+      "p_passeriformes": 0.1451
+    },
+    "clap": {
+      "label": "CLAP",
+      "dim": "512d",
+      "r_full": 0.5211258233171716,
+      "p_full": 0.0004,
+      "r2_pct": 27.157212372799993,
+      "r_passeriformes": 0.14358412411525961,
+      "p_passeriformes": 0.2606
+    },
+    "beats_bio": {
+      "label": "BEATs-bio",
+      "dim": "768d",
+      "r_full": 0.3179626462110863,
+      "p_full": 0.0136,
+      "r2_pct": 10.11002443855564,
+      "r_passeriformes": 0.05893414176513598,
+      "p_passeriformes": 0.4553
+    },
+    "birdnet": {
+      "label": "BirdNET",
+      "dim": "1024d",
+      "r_full": 0.3613997313527342,
+      "p_full": 0.009,
+      "r2_pct": 13.060976582182843,
+      "r_passeriformes": 0.26673648960946283,
+      "p_passeriformes": 0.0926
+    }
+  },
+  "paired_delta": {
+    "birdnet_vs_clap": {
+      "delta_r": 0.034879980173500046,
+      "ci": [
+        -0.19154941601649209,
+        0.23694018512699788
+      ],
+      "distinguishable": false
+    },
+    "birdnet_vs_ast": {
+      "delta_r": -0.0051602532068342165,
+      "ci": [
+        -0.2037279583138379,
+        0.17243817441238343
+      ],
+      "distinguishable": false
+    },
+    "birdnet_vs_beats_bio": {
+      "delta_r": 0.06451264809075098,
+      "ci": [
+        -0.1207747408619426,
+        0.24403471561863935
+      ],
+      "distinguishable": false
+    },
+    "beats_bio_vs_ast": {
+      "delta_r": -0.0696729012975852,
+      "ci": [
+        -0.3094245111304297,
+        0.1526892576352316
+      ],
+      "distinguishable": false
+    },
+    "ast_vs_mfcc": {
+      "delta_r": 0.36402007445058604,
+      "ci": [
+        0.2016459209961345,
+        0.551416917410738
+      ],
+      "distinguishable": true
+    },
+    "birdnet_vs_mfcc": {
+      "delta_r": 0.3588598212437519,
+      "ci": [
+        0.15547982631281682,
+        0.5492869923923538
+      ],
+      "distinguishable": true
+    }
+  },
+  "partial_mantel_birdnet": {
+    "r_simple": 0.3613997313527342,
+    "r_partial": 0.34276526829231324,
+    "p": 0.0149,
+    "r_birdnet_freq": 0.1440035152633659,
+    "r_phylo_freq": 0.20349938735011358,
+    "r2_retained_pct": 89.95347967147649
+  },
+  "phylogeny": "jetz2012_hackett_posterior100"
+}

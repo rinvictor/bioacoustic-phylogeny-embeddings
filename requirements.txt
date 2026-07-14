@@ -1,0 +1,26 @@
+# Core scientific stack
+numpy
+scipy
+matplotlib
+scikit-learn                # PCA for the dimensionality control
+librosa>=0.10
+soundfile
+
+# Foundation-model inference
+torch                       # install the CUDA build matching your driver, e.g.
+                            #   pip install torch --index-url https://download.pytorch.org/whl/cu121
+transformers                # AST, CLAP
+avex                        # BEATs-bio (EarthSpeciesProject/esp-aves2-naturelm-audio-v1-beats)
+                            #   pip install avex --index-url https://pypi.org/simple/
+birdnetlib                  # BirdNET GLOBAL 6K v2.4 (bundles the tflite model)
+tensorflow                  # tflite runtime used by birdnetlib
+                            #   (or install ai-edge-litert instead)
+
+# Data download and phylogeny handling
+datasets                    # HuggingFace confit/wmms-parquet
+fsspec                      # streaming reads of BirdCLEF parquet metadata
+pyarrow                     # parquet reader
+dendropy                    # Newick/Nexus tree parsing (Jetz posterior)
+
+# Optional: dimensionality reduction and interactive visualisation
+umap-learn                  # UMAP projection (Figure 1b, visualize.py)

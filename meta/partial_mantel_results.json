@@ -1,0 +1,53 @@
+{
+  "mantel_simple": {
+    "r": 0.410320230104776,
+    "p": 0.0004,
+    "r2_pct": 16.83626912332363
+  },
+  "partial_mantel": {
+    "r": 0.40402354689787456,
+    "p": 0.0004,
+    "r2_pct": 16.323502644793905
+  },
+  "bivariate": {
+    "r_clap_phylo": 0.410320230104776,
+    "r_clap_freq": -0.0852385047597715,
+    "r_phylo_freq": -0.13321305513979811
+  },
+  "r2_retained_pct": 96.95439366777893,
+  "interpretation": "Sigue siendo altamente significativo tras controlar por frecuencia. CLAP captura estructura filogenética más allá de la frecuencia dominante.",
+  "species_dominant_freq_hz": {
+    "Atlantic_Spotted_Dolphin": 7468.2,
+    "Bearded_Seal": 318.7,
+    "Beluga,_White_Whale": 43.7,
+    "Bottlenose_Dolphin": 6489.6,
+    "Bowhead_Whale": 224.2,
+    "Clymene_Dolphin": 208.4,
+    "Common_Dolphin": 179.8,
+    "False_Killer_Whale": 6775.6,
+    "Fin,_Finback_Whale": 53.2,
+    "Frasers_Dolphin": 683.4,
+    "Grampus,_Rissos_Dolphin": 849.1,
+    "Harp_Seal": 41.6,
+    "Humpback_Whale": 70.5,
+    "Killer_Whale": 780.8,
+    "Leopard_Seal": 351.5,
+    "Long-Finned_Pilot_Whale": 51.7,
+    "Melon_Headed_Whale": 107.8,
+    "Minke_Whale": 74.8,
+    "Narwhal": 59.9,
+    "Northern_Right_Whale": 165.1,
+    "Pantropical_Spotted_Dolphin": 2588.1,
+    "Ross_Seal": 324.7,
+    "Rough-Toothed_Dolphin": 59.0,
+    "Short-Finned_Pacific_Pilot_Whale": 1915.4,
+    "Southern_Right_Whale": 136.6,
+    "Sperm_Whale": 174.1,
+    "Spinner_Dolphin": 60.3,
+    "Striped_Dolphin": 179.9,
+    "Walrus": 340.9,
+    "Weddell_Seal": 120.0,
+    "White-beaked_Dolphin": 60.0,
+    "White-sided_Dolphin": 60.4
+  }
+}

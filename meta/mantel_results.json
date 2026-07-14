@@ -1,0 +1,125 @@
+{
+  "r": 0.410320230104776,
+  "p_value": 0.0004,
+  "n_species": 32,
+  "n_pairs": 496,
+  "variance_explained_pct": 16.83626912332363,
+  "significant": true,
+  "significance_label": "altamente significativo (p < 0.001)",
+  "convergence_top": [
+    {
+      "species_a": "Bearded Seal",
+      "species_b": "Northern Right Whale",
+      "phylo_mya": 90.0,
+      "clap_dist": 0.09820973873138428,
+      "residual": -0.4019844016715617
+    },
+    {
+      "species_a": "Bearded Seal",
+      "species_b": "Bowhead Whale",
+      "phylo_mya": 90.0,
+      "clap_dist": 0.16739177703857422,
+      "residual": -0.33280236336437174
+    },
+    {
+      "species_a": "Harp Seal",
+      "species_b": "Northern Right Whale",
+      "phylo_mya": 90.0,
+      "clap_dist": 0.17556726932525635,
+      "residual": -0.3246268710776896
+    },
+    {
+      "species_a": "Bearded Seal",
+      "species_b": "Beluga, White Whale",
+      "phylo_mya": 90.0,
+      "clap_dist": 0.2034509778022766,
+      "residual": -0.29674316260066935
+    },
+    {
+      "species_a": "Bearded Seal",
+      "species_b": "Humpback Whale",
+      "phylo_mya": 90.0,
+      "clap_dist": 0.20349180698394775,
+      "residual": -0.2967023334189982
+    },
+    {
+      "species_a": "Beluga, White Whale",
+      "species_b": "Ross Seal",
+      "phylo_mya": 90.0,
+      "clap_dist": 0.20493382215499878,
+      "residual": -0.2952603182479472
+    },
+    {
+      "species_a": "Bearded Seal",
+      "species_b": "Killer Whale",
+      "phylo_mya": 90.0,
+      "clap_dist": 0.20535385608673096,
+      "residual": -0.294840284316215
+    },
+    {
+      "species_a": "Bowhead Whale",
+      "species_b": "Harp Seal",
+      "phylo_mya": 90.0,
+      "clap_dist": 0.20594429969787598,
+      "residual": -0.29424984070507
+    }
+  ],
+  "divergence_top": [
+    {
+      "species_a": "Fin, Finback Whale",
+      "species_b": "Frasers Dolphin",
+      "phylo_mya": 34.0,
+      "clap_dist": 0.8494113087654114,
+      "residual": 0.48807408910076955
+    },
+    {
+      "species_a": "Fin, Finback Whale",
+      "species_b": "Grampus, Rissos Dolphin",
+      "phylo_mya": 34.0,
+      "clap_dist": 0.8371871709823608,
+      "residual": 0.475849951317719
+    },
+    {
+      "species_a": "Frasers Dolphin",
+      "species_b": "Humpback Whale",
+      "phylo_mya": 34.0,
+      "clap_dist": 0.8309541940689087,
+      "residual": 0.46961697440426686
+    },
+    {
+      "species_a": "Fin, Finback Whale",
+      "species_b": "Narwhal",
+      "phylo_mya": 34.0,
+      "clap_dist": 0.8215528130531311,
+      "residual": 0.4602155933884893
+    },
+    {
+      "species_a": "Fin, Finback Whale",
+      "species_b": "Long-Finned Pilot Whale",
+      "phylo_mya": 34.0,
+      "clap_dist": 0.8210327625274658,
+      "residual": 0.459695542862824
+    },
+    {
+      "species_a": "Humpback Whale",
+      "species_b": "Pantropical Spotted Dolphin",
+      "phylo_mya": 34.0,
+      "clap_dist": 0.8198166489601135,
+      "residual": 0.4584794292954717
+    },
+    {
+      "species_a": "Pantropical Spotted Dolphin",
+      "species_b": "Southern Right Whale",
+      "phylo_mya": 34.0,
+      "clap_dist": 0.8142555952072144,
+      "residual": 0.4529183755425725
+    },
+    {
+      "species_a": "Fin, Finback Whale",
+      "species_b": "Pantropical Spotted Dolphin",
+      "phylo_mya": 34.0,
+      "clap_dist": 0.8123311400413513,
+      "residual": 0.4509939203767095
+    }
+  ]
+}
