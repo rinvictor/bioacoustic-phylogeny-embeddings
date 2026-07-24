@@ -126,9 +126,11 @@ def clean_tables(tex_path: Path) -> None:
     # and the caption flows flush-left below it (figure-like convention: the
     # legend goes under the visual).
     table_group = re.compile(
-        r"(\\begin\{longtable\}\[\][^\n]*.*?\\end\{longtable\})"
-        r"\n\n(\\textbf\{Table\s+\d+\.\}(?:.*?))"     # caption paragraph
-        r"(?=\n\n)",                                   # ends at blank line
+        r"(\\begin\{longtable\}\[\]"
+        r"(?:(?!\\begin\{longtable\}).)*?"              # no crossing into another table
+        r"\\end\{longtable\})"
+        r"\n\n(\\textbf\{Table\s+S?\d+\.\}(?:.*?))"     # caption paragraph
+        r"(?=\n\n)",                                    # ends at blank line
         re.S)
 
     def _wrap(m):
@@ -140,10 +142,13 @@ def clean_tables(tex_path: Path) -> None:
         table = re.sub(r"\n\\bottomrule\n", "\n", table)
         table = table.replace("\\end{tabular}", "\\bottomrule\n\\end{tabular}")
         caption = m.group(2).strip().replace("\n", " ")
+        is_supp = bool(re.match(r"\\textbf\{Table\s+S\d", caption))
+        size_open = "{\\small\n" if is_supp else ""
+        size_close = "\n}" if is_supp else ""
         return (
             "\\begin{table}[!ht]\n"
             "\\begingroup\\centering\n"
-            f"{table}\n"
+            f"{size_open}{table}{size_close}\n"
             "\\par\\endgroup\n"
             "\\smallskip\n"
             f"{caption}\n"
@@ -171,6 +176,15 @@ def clean_tables(tex_path: Path) -> None:
             return "\\path{" + payload + "}"
         return m.group(0)
     text = re.sub(r"\\texttt\{([^{}]+)\}", _long_ttt, text)
+
+    # Any longtable that survived without being wrapped in a `table` env is a
+    # supplementary/appendix table. Shrink to \small so the wider ones (S2
+    # bird orders) fit within \textwidth without overfull hboxes.
+    text = re.sub(
+        r"(\\begin\{longtable\}\[\]\{@\{\}[^\n]*\n(?:.*?)\\end\{longtable\})",
+        r"{\\small\n\1\n}",
+        text, flags=re.S,
+    )
 
     tex_path.write_text(text, encoding="utf-8")
 

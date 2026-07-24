@@ -435,7 +435,7 @@ content (Risch et al., 2007), and in the embedding space they land right
 next to baleen whale song. Three more cetacean--pinniped pairs appear
 among the ten most convergent. All of them are low-frequency species,
 and low-frequency Watkins recordings share a narrow recording bandwidth
-(Section 4.4), so part of the closeness could reflect recording
+(Section 4.3), so part of the closeness could reflect recording
 conditions rather than the calls themselves. The biological reading is
 supported by the acoustic literature we cite, but it should be treated
 as a hypothesis to be checked with bandwidth-matched recordings.
@@ -638,8 +638,7 @@ depend on embedding dimensionality. In birds it is strong at the level
 of orders, consistent under the Jetz et al.~(2012) phylogeny, and again
 largely independent of the model's training domain.
 
-The cross-taxon comparison delivers the least expected finding.
-Domain-specific pretraining is neither necessary nor sufficient for
+The cross-taxon comparison delivers the least expected finding. Domain-specific pretraining is neither necessary nor sufficient for
 strong signal recovery. A bird classifier and a bioacoustic model did no
 better than general-purpose transformers, and by the point estimate
 slightly worse. Which factor is responsible (training objective,
@@ -783,5 +782,177 @@ Wu, Y., Chen, K., Zhang, T., Hui, Y., Berg-Kirkpatrick, T., \& Dubnov,
 S. (2023). Large-scale contrastive language-audio pretraining with
 feature fusion and keyword-to-caption augmentation. In \emph{Proceedings
 of ICASSP 2023}.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Supplementary Tables}\label{supplementary-tables}
+
+Species are ordered by taxonomic group and common name. HF = Watkins
+Marine Mammal Sound Database curated subset (HuggingFace,
+\texttt{confit/wmms-parquet}); FA = the same database's full archive
+(Archive.org, \path{watkins-marine-mammal-sound-database-full-cuts}),
+used to supplement species with fewer than 20 clips in the curated set.
+Dominant frequency is the median peak of the power spectrum across clips
+(Hz); values marked † are likely underestimates because the historical
+Watkins recordings for these species were sampled at 1,000--5,000 Hz
+(Nyquist limit 500--2,500 Hz). Cetacean divergence times are from
+McGowen et al.~(2020), pinniped divergence times from Berta et
+al.~(2018), and the cetacean--pinniped separation is fixed at 90 Myr
+(Dos Reis et al., 2012).
+
+\emph{Mysticeti (baleen whales).}
+
+{\small
+\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+Common name & Scientific name & n clips & Dom. freq. (Hz) & Source \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Bowhead Whale & \emph{Balaena mysticetus} & 60 & 224 & HF \\
+Fin Whale & \emph{Balaenoptera physalus} & 50 & 53 & HF \\
+Humpback Whale & \emph{Megaptera novaeangliae} & 64 & 70 & HF \\
+Minke Whale & \emph{Balaenoptera acutorostrata} & 23 & 75 & HF+FA \\
+Northern Right Whale & \emph{Eubalaena glacialis} & 54 & 165 & HF \\
+Southern Right Whale & \emph{Eubalaena australis} & 25 & 137 & HF \\
+\end{longtable}
+}
+
+\emph{Delphinidae (oceanic dolphins).}
+
+{\small
+\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+Common name & Scientific name & n clips & Dom. freq. (Hz) & Source \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Atlantic Spotted Dolphin & \emph{Stenella frontalis} & 58 & 7,468 &
+HF \\
+Bottlenose Dolphin & \emph{Tursiops truncatus} & 24 & 6,490 & HF \\
+Clymene Dolphin & \emph{Stenella clymene} & 63 & 208 & HF \\
+Common Dolphin & \emph{Delphinus delphis} & 52 & 180 & HF \\
+Fraser's Dolphin & \emph{Lagenodelphis hosei} & 87 & 683 & HF \\
+Risso's Dolphin & \emph{Grampus griseus} & 67 & 849 & HF \\
+Pantropical Spotted Dolphin & \emph{Stenella attenuata} & 66 & 2,588 &
+HF \\
+Rough-toothed Dolphin & \emph{Steno bredanensis} & 50 & 59 † & HF \\
+Spinner Dolphin & \emph{Stenella longirostris} & 114 & 60 † & HF \\
+Striped Dolphin & \emph{Stenella coeruleoalba} & 81 & 180 & HF \\
+White-beaked Dolphin & \emph{Lagenorhynchus albirostris} & 57 & 60 † &
+HF \\
+White-sided Dolphin & \emph{Lagenorhynchus acutus} & 55 & 60 † & HF \\
+\end{longtable}
+}
+
+\emph{Non-delphinid Odontoceti (other toothed whales).}
+
+{\small
+\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+Common name & Scientific name & n clips & Dom. freq. (Hz) & Source \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Beluga & \emph{Delphinapterus leucas} & 50 & 44 † & HF \\
+False Killer Whale & \emph{Pseudorca crassidens} & 59 & 6,776 & HF \\
+Killer Whale & \emph{Orcinus orca} & 35 & 781 & HF \\
+Long-finned Pilot Whale & \emph{Globicephala melas} & 70 & 52 † & HF \\
+Melon-headed Whale & \emph{Peponocephala electra} & 59 & 108 & HF \\
+Narwhal & \emph{Monodon monoceros} & 50 & 60 † & HF \\
+Short-finned Pilot Whale & \emph{Globicephala macrorhynchus} & 67 &
+1,915 & HF \\
+Sperm Whale & \emph{Physeter macrocephalus} & 75 & 174 & HF \\
+\end{longtable}
+}
+
+\emph{Pinnipedia (seals and walrus).}
+
+\begin{table}[H]
+\begingroup\centering
+{\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Common name & Scientific name & n clips & Dom. freq. (Hz) & Source \\
+\midrule
+Bearded Seal & \emph{Erignathus barbatus} & 37 & 319 & HF \\
+Harp Seal & \emph{Pagophilus groenlandicus} & 47 & 42 † & HF \\
+Leopard Seal & \emph{Hydrurga leptonyx} & 25 & 352 & HF+FA \\
+Ross Seal & \emph{Ommatophoca rossii} & 50 & 325 & HF \\
+Walrus & \emph{Odobenus rosmarus} & 38 & 341 & HF \\
+Weddell Seal & \emph{Leptonychotes weddellii} & 42 & 120 & HF+FA \\
+\bottomrule
+\end{tabular}
+}
+\par\endgroup
+\smallskip
+\textbf{Table S1.} The 32 marine mammal species included in the analysis (32 species; 1,754 clips; n per species: min 23, median 55, max 114).
+\end{table}
+
+Focal bird recordings came from the BirdCLEF 2023 metadata (Kahl et al.,
+2023) downloaded from xeno-canto (quality rating \(\geq\) 2.5). Pairwise
+divergence times come from the time-calibrated phylogeny of Jetz et
+al.~(2012): 100 posterior Hackett-backbone trees pruned via birdtree.org
+and averaged as time since the most recent common ancestor. Divergence
+times span 9 Myr (congeneric \emph{Turdus}) to 83 Myr (inter-order),
+median 81 Myr; the sample is weighted toward deep divergences. † =
+species mapped to a different Jetz (2012) tip label.
+
+\begin{table}[H]
+\begingroup\centering
+{\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Common name & Scientific name & Family & Order & n \\
+\midrule
+Barn Swallow & \emph{Hirundo rustica} & Hirundinidae & Passeriformes &
+35 \\
+African Paradise Flycatcher & \emph{Terpsiphone viridis} & Monarchidae &
+Passeriformes & 35 \\
+African Pied Wagtail & \emph{Motacilla aguimp} & Motacillidae &
+Passeriformes & 35 \\
+African Dusky Flycatcher & \emph{Muscicapa adusta} & Muscicapidae &
+Passeriformes & 22 \\
+Amethyst Sunbird & \emph{Chalcomitra amethystina} † & Nectariniidae &
+Passeriformes & 35 \\
+African Black-headed Oriole & \emph{Oriolus larvatus} & Oriolidae &
+Passeriformes & 35 \\
+Baglafecht Weaver & \emph{Ploceus baglafecht} & Ploceidae &
+Passeriformes & 23 \\
+Blue-headed Crested Flycatcher & \emph{Elminia longicauda} &
+Stenostiridae & Passeriformes & 18 \\
+Abyssinian Thrush & \emph{Turdus abyssinicus} † & Turdidae &
+Passeriformes & 26 \\
+African Thrush & \emph{Turdus pelios} & Turdidae & Passeriformes & 35 \\
+Bare-eyed Thrush & \emph{Turdus tephronotus} & Turdidae & Passeriformes
+& 15 \\
+African Emerald Cuckoo & \emph{Chrysococcyx cupreus} & Cuculidae &
+Cuculiformes & 35 \\
+Black-and-white-casqued Hornbill & \emph{Bycanistes subcylindricus} &
+Bucerotidae & Bucerotiformes & 34 \\
+African Grey Hornbill & \emph{Lophoceros nasutus} † & Bucerotidae &
+Bucerotiformes & 35 \\
+Blue-cheeked Bee-eater & \emph{Merops persicus} & Meropidae &
+Coraciiformes & 35 \\
+African Goshawk & \emph{Accipiter tachiro} & Accipitridae &
+Accipitriformes & 35 \\
+African Fish Eagle & \emph{Haliaeetus vocifer} & Accipitridae &
+Accipitriformes & 35 \\
+African Mourning Dove & \emph{Streptopelia decipiens} & Columbidae &
+Columbiformes & 32 \\
+African Green Pigeon & \emph{Treron calvus} & Columbidae & Columbiformes
+& 23 \\
+African Jacana & \emph{Actophilornis africanus} & Jacanidae &
+Charadriiformes & 29 \\
+\bottomrule
+\end{tabular}
+}
+\par\endgroup
+\smallskip
+\textbf{Table S2.} The 20 bird species used for the avian replication (20 species; 607 recordings; 7 orders; n per species: min 15, median 35, max 35). Renamings for Jetz (2012) tip labels: \emph{Chalcomitra amethystina} \(\rightarrow\) \emph{Nectarinia amethystina}; \emph{Lophoceros nasutus} \(\rightarrow\) \emph{Tockus nasutus}; \emph{Turdus abyssinicus} \(\rightarrow\) \emph{Turdus olivaceus}.
+\end{table}
 
 \end{document}

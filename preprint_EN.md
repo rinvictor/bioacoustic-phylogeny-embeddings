@@ -128,7 +128,7 @@ A natural alternative story is that related species share body size, that body s
 
 ### 3.5 Convergence and divergence
 
-The species pairs that fall furthest from the regression line are biologically readable. The most convergent pair, closest in sound despite being far apart in the tree, is the bearded seal and the northern right whale: cosine distance 0.098 at 90 Myr apart. Bearded seal calls are long, frequency-descending trills with rich harmonic content (Risch et al., 2007), and in the embedding space they land right next to baleen whale song. Three more cetacean--pinniped pairs appear among the ten most convergent. All of them are low-frequency species, and low-frequency Watkins recordings share a narrow recording bandwidth (Section 4.4), so part of the closeness could reflect recording conditions rather than the calls themselves. The biological reading is supported by the acoustic literature we cite, but it should be treated as a hypothesis to be checked with bandwidth-matched recordings.
+The species pairs that fall furthest from the regression line are biologically readable. The most convergent pair, closest in sound despite being far apart in the tree, is the bearded seal and the northern right whale: cosine distance 0.098 at 90 Myr apart. Bearded seal calls are long, frequency-descending trills with rich harmonic content (Risch et al., 2007), and in the embedding space they land right next to baleen whale song. Three more cetacean--pinniped pairs appear among the ten most convergent. All of them are low-frequency species, and low-frequency Watkins recordings share a narrow recording bandwidth (Section 4.3), so part of the closeness could reflect recording conditions rather than the calls themselves. The biological reading is supported by the acoustic literature we cite, but it should be treated as a hypothesis to be checked with bandwidth-matched recordings.
 
 The opposite pattern, close in the tree but far in sound, belongs to the leopard seal and the Weddell seal: cosine distance 0.773 at only 10 Myr apart. That is further apart in acoustic space than most cetacean-to-cetacean pairs. Weddell seals produce elaborate underwater calls year-round (Thomas & Kuechle, 1982); leopard seals produce sparse, low-frequency growls (Rogers, 2003). Two Antarctic phocids in the same family have ended up at opposite ends of the acoustic space.
 
@@ -257,3 +257,90 @@ Vasconcelos, R. P., Pratas, J., Batista, V., Costa, M. J., & Cabral, H. N. (2021
 Watkins, W. A., Daher, M. A., Fristrup, K. M., Howald, T. J., & di Sciara, G. N. (2004). Marine mammal sound database. *Marine Mammal Science*, 20(1), 13–26.
 
 Wu, Y., Chen, K., Zhang, T., Hui, Y., Berg-Kirkpatrick, T., & Dubnov, S. (2023). Large-scale contrastive language-audio pretraining with feature fusion and keyword-to-caption augmentation. In *Proceedings of ICASSP 2023*.
+
+---
+
+## 8. Supplementary Tables
+
+Species are ordered by taxonomic group and common name. HF = Watkins Marine Mammal Sound Database curated subset (HuggingFace, `confit/wmms-parquet`); FA = the same database's full archive (Archive.org, `watkins-marine-mammal-sound-database-full-cuts`), used to supplement species with fewer than 20 clips in the curated set. Dominant frequency is the median peak of the power spectrum across clips (Hz); values marked † are likely underestimates because the historical Watkins recordings for these species were sampled at 1,000–5,000 Hz (Nyquist limit 500–2,500 Hz). Cetacean divergence times are from McGowen et al. (2020), pinniped divergence times from Berta et al. (2018), and the cetacean–pinniped separation is fixed at 90 Myr (Dos Reis et al., 2012).
+
+*Mysticeti (baleen whales).*
+
+| Common name | Scientific name | n clips | Dom. freq. (Hz) | Source |
+|---|---|---|---|---|
+| Bowhead Whale | *Balaena mysticetus* | 60 | 224 | HF |
+| Fin Whale | *Balaenoptera physalus* | 50 | 53 | HF |
+| Humpback Whale | *Megaptera novaeangliae* | 64 | 70 | HF |
+| Minke Whale | *Balaenoptera acutorostrata* | 23 | 75 | HF+FA |
+| Northern Right Whale | *Eubalaena glacialis* | 54 | 165 | HF |
+| Southern Right Whale | *Eubalaena australis* | 25 | 137 | HF |
+
+*Delphinidae (oceanic dolphins).*
+
+| Common name | Scientific name | n clips | Dom. freq. (Hz) | Source |
+|---|---|---|---|---|
+| Atlantic Spotted Dolphin | *Stenella frontalis* | 58 | 7,468 | HF |
+| Bottlenose Dolphin | *Tursiops truncatus* | 24 | 6,490 | HF |
+| Clymene Dolphin | *Stenella clymene* | 63 | 208 | HF |
+| Common Dolphin | *Delphinus delphis* | 52 | 180 | HF |
+| Fraser's Dolphin | *Lagenodelphis hosei* | 87 | 683 | HF |
+| Risso's Dolphin | *Grampus griseus* | 67 | 849 | HF |
+| Pantropical Spotted Dolphin | *Stenella attenuata* | 66 | 2,588 | HF |
+| Rough-toothed Dolphin | *Steno bredanensis* | 50 | 59 † | HF |
+| Spinner Dolphin | *Stenella longirostris* | 114 | 60 † | HF |
+| Striped Dolphin | *Stenella coeruleoalba* | 81 | 180 | HF |
+| White-beaked Dolphin | *Lagenorhynchus albirostris* | 57 | 60 † | HF |
+| White-sided Dolphin | *Lagenorhynchus acutus* | 55 | 60 † | HF |
+
+*Non-delphinid Odontoceti (other toothed whales).*
+
+| Common name | Scientific name | n clips | Dom. freq. (Hz) | Source |
+|---|---|---|---|---|
+| Beluga | *Delphinapterus leucas* | 50 | 44 † | HF |
+| False Killer Whale | *Pseudorca crassidens* | 59 | 6,776 | HF |
+| Killer Whale | *Orcinus orca* | 35 | 781 | HF |
+| Long-finned Pilot Whale | *Globicephala melas* | 70 | 52 † | HF |
+| Melon-headed Whale | *Peponocephala electra* | 59 | 108 | HF |
+| Narwhal | *Monodon monoceros* | 50 | 60 † | HF |
+| Short-finned Pilot Whale | *Globicephala macrorhynchus* | 67 | 1,915 | HF |
+| Sperm Whale | *Physeter macrocephalus* | 75 | 174 | HF |
+
+*Pinnipedia (seals and walrus).*
+
+| Common name | Scientific name | n clips | Dom. freq. (Hz) | Source |
+|---|---|---|---|---|
+| Bearded Seal | *Erignathus barbatus* | 37 | 319 | HF |
+| Harp Seal | *Pagophilus groenlandicus* | 47 | 42 † | HF |
+| Leopard Seal | *Hydrurga leptonyx* | 25 | 352 | HF+FA |
+| Ross Seal | *Ommatophoca rossii* | 50 | 325 | HF |
+| Walrus | *Odobenus rosmarus* | 38 | 341 | HF |
+| Weddell Seal | *Leptonychotes weddellii* | 42 | 120 | HF+FA |
+
+**Table S1.** The 32 marine mammal species included in the analysis (32 species; 1,754 clips; n per species: min 23, median 55, max 114).
+
+Focal bird recordings came from the BirdCLEF 2023 metadata (Kahl et al., 2023) downloaded from xeno-canto (quality rating ≥ 2.5). Pairwise divergence times come from the time-calibrated phylogeny of Jetz et al. (2012): 100 posterior Hackett-backbone trees pruned via birdtree.org and averaged as time since the most recent common ancestor. Divergence times span 9 Myr (congeneric *Turdus*) to 83 Myr (inter-order), median 81 Myr; the sample is weighted toward deep divergences. † = species mapped to a different Jetz (2012) tip label.
+
+| Common name | Scientific name | Family | Order | n |
+|---|---|---|---|---|
+| Barn Swallow | *Hirundo rustica* | Hirundinidae | Passeriformes | 35 |
+| African Paradise Flycatcher | *Terpsiphone viridis* | Monarchidae | Passeriformes | 35 |
+| African Pied Wagtail | *Motacilla aguimp* | Motacillidae | Passeriformes | 35 |
+| African Dusky Flycatcher | *Muscicapa adusta* | Muscicapidae | Passeriformes | 22 |
+| Amethyst Sunbird | *Chalcomitra amethystina* † | Nectariniidae | Passeriformes | 35 |
+| African Black-headed Oriole | *Oriolus larvatus* | Oriolidae | Passeriformes | 35 |
+| Baglafecht Weaver | *Ploceus baglafecht* | Ploceidae | Passeriformes | 23 |
+| Blue-headed Crested Flycatcher | *Elminia longicauda* | Stenostiridae | Passeriformes | 18 |
+| Abyssinian Thrush | *Turdus abyssinicus* † | Turdidae | Passeriformes | 26 |
+| African Thrush | *Turdus pelios* | Turdidae | Passeriformes | 35 |
+| Bare-eyed Thrush | *Turdus tephronotus* | Turdidae | Passeriformes | 15 |
+| African Emerald Cuckoo | *Chrysococcyx cupreus* | Cuculidae | Cuculiformes | 35 |
+| Black-and-white-casqued Hornbill | *Bycanistes subcylindricus* | Bucerotidae | Bucerotiformes | 34 |
+| African Grey Hornbill | *Lophoceros nasutus* † | Bucerotidae | Bucerotiformes | 35 |
+| Blue-cheeked Bee-eater | *Merops persicus* | Meropidae | Coraciiformes | 35 |
+| African Goshawk | *Accipiter tachiro* | Accipitridae | Accipitriformes | 35 |
+| African Fish Eagle | *Haliaeetus vocifer* | Accipitridae | Accipitriformes | 35 |
+| African Mourning Dove | *Streptopelia decipiens* | Columbidae | Columbiformes | 32 |
+| African Green Pigeon | *Treron calvus* | Columbidae | Columbiformes | 23 |
+| African Jacana | *Actophilornis africanus* | Jacanidae | Charadriiformes | 29 |
+
+**Table S2.** The 20 bird species used for the avian replication (20 species; 607 recordings; 7 orders; n per species: min 15, median 35, max 35). Renamings for Jetz (2012) tip labels: *Chalcomitra amethystina* → *Nectarinia amethystina*; *Lophoceros nasutus* → *Tockus nasutus*; *Turdus abyssinicus* → *Turdus olivaceus*.
