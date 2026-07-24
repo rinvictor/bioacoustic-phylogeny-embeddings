@@ -20,50 +20,44 @@ do not beat the general-purpose models; by point estimate they come in lower.
 ## Repository layout
 
 ```
-preprint_EN.md / .tex          Manuscript (arXiv-ready)
-latex_template.tex             Minimal LaTeX template used by build_latex.py
-build_latex.py                 md → tex → pdf pipeline (one command)
-table_S1.md                    Supplementary table (marine mammals, 32 species)
-table_S2.md                    Supplementary table (birds, 20 species)
-figures_en/                    Figures used in the preprint (5 PNGs)
+mammals/                       Marine mammal pipeline
+  download.py                  Fetch WMSD clips → mammals/data/
+  embed.py, embed_ast.py       Extract embeddings (CLAP, AST, MFCC)
+  embed_beats_bio.py           Extract BEATs-bio embeddings
+  mantel_test.py               Single-model CLAP Mantel test
+  partial_mantel.py            Partial Mantel controlling for dominant frequency
+  robustness.py                Within-cetacean, dichotomy, sample-rate checks
+  dendrogram.py, figure_mammals.py, visualize.py, make_lite.py, reduce.py
+  embeddings/*.npy             Committed embeddings (CLAP, AST, BEATs-bio, MFCC)
+  meta/*.json, metadata.csv    Results + per-clip metadata
 
-# Marine mammal pipeline (statistical scripts — no audio, no GPU)
-mantel_test.py                 1. CLAP Mantel test (produces meta/mantel_results.json)
-mantel_compare.py              2. Four-model Mantel comparison (produces mantel_comparison.json)
-partial_mantel.py              3. Partial Mantel controlling for dominant frequency
-robustness.py                  4. Within-cetacean, dichotomy, sample-rate checks
-pca_control.py                 5. Matched-dimensionality control (PCA)
+birds/                         Bird pipeline (cross-taxon replication)
+  download_birds.py            Fetch focal clips from xeno-canto → birds/data/
+  embed_birds.py               Bird embeddings for all five models
+  taxonomy.py                  20 species, family and order mappings
+  jetz_phylo.py                Divergence times from Jetz et al. (2012)
+  analyze_birds.py             Mantel + within-order + partial + bootstrap
+  figure_birds.py              Bird-side figures
+  embeddings/*.npy             Committed embeddings (5 models incl. BirdNET)
+  meta/*.json, metadata.csv    Results + per-clip metadata
+  jetz/output.nex              100 posterior trees pruned to the 20 species
 
-# Bird pipeline (cross-taxon replication)
-birds/jetz_phylo.py            Real divergence times from Jetz et al. (2012)
-birds/analyze_birds.py         Bird Mantel + within-order + partial + bootstrap
-                               (`python birds/analyze_birds.py jetz` for the
-                                molecular phylogeny reported in the paper)
+analysis/                      Cross-taxon shared code
+  mantel_compare.py            Four-model Mantel comparison for marine mammals
+  pca_control.py               Matched-dimensionality control (both taxa)
 
-# Figure generation (all five preprint figures in one script)
-preprint_figs.py               Renders figures_en/*.png used in the manuscript
-
-# Embedding extraction (requires audio + GPU)
-download_real.py               Download WMSD clips → data/
-embed.py / embed_ast.py / embed_beats_bio.py    Marine mammal embeddings
-birds/download_birds.py        Fetch focal clips from xeno-canto → birds/data/
-birds/embed_birds.py           Bird embeddings for all five models
-
-# Optional interactive visualisation (regenerates data/-dependent HTML)
-figure1.py, dendrogram.py, reduce.py, visualize.py, make_lite.py
-
-# Committed outputs (reproducible without re-downloading audio)
-embeddings/*.npy               Marine mammal embeddings (CLAP, AST, BEATs-bio, MFCC)
-meta/*.json + metadata.csv     Marine mammal results + per-clip metadata
-birds/embeddings/*.npy         Bird embeddings (five models incl. BirdNET)
-birds/meta/*.json              Bird results (Mantel + Jetz divergence matrix)
-birds/meta/metadata.csv        Per-clip metadata
-birds/jetz/output.nex          100 posterior trees pruned to the 20 species
-                               (from birdtree.org, Jetz et al. 2012)
+paper/                         Manuscript source
+  preprint_EN.md               Manuscript (with §8 Supplementary Tables inline)
+  preprint_EN.tex              Generated LaTeX (arXiv-ready)
+  build_latex.py               md → tex → pdf pipeline (one command)
+  latex_template.tex           Minimal LaTeX template
+  preprint_figs.py             Renders all 5 preprint figures
+  figures_en/*.png             Committed figures used in the manuscript
+  table_S1.md, table_S2.md     Standalone versions of the supplementary tables
 ```
 
-Raw audio (`data/`, `birds/data/`, ~1.3 GB total) and generated PDFs are
-git-ignored. The embeddings and derived matrices are committed, so the
+Raw audio (`mammals/data/`, `birds/data/`, ~1.3 GB total) and generated PDFs
+are git-ignored. The embeddings and derived matrices are committed, so the
 statistical analysis reproduces without any downloads and without a GPU.
 
 ## Reproducing the analysis
@@ -72,26 +66,26 @@ statistical analysis reproduces without any downloads and without a GPU.
 pip install -r requirements.txt
 
 # 1. Marine mammal results (all use committed embeddings)
-python mantel_test.py         # → meta/mantel_results.json
-python mantel_compare.py      # → meta/mantel_comparison.json
-python partial_mantel.py      # → meta/partial_mantel_results.json
-python robustness.py          # → meta/robustness_results.json
-python pca_control.py         # prints matched-dimensionality controls
+python mammals/mantel_test.py            # → mammals/meta/mantel_results.json
+python analysis/mantel_compare.py        # → mammals/meta/mantel_comparison.json
+python mammals/partial_mantel.py         # → mammals/meta/partial_mantel_results.json
+python mammals/robustness.py             # → mammals/meta/robustness_results.json
+python analysis/pca_control.py           # prints matched-dimensionality controls
 
 # 2. Bird results (with the Jetz molecular phylogeny)
-python birds/analyze_birds.py jetz    # → birds/meta/mantel_birds_jetz.json
+python birds/analyze_birds.py jetz       # → birds/meta/mantel_birds_jetz.json
 
 # 3. All five preprint figures at once
-python preprint_figs.py       # → figures_en/*.png
+python paper/preprint_figs.py            # → paper/figures_en/*.png
 ```
 
 Every JSON is byte-for-byte identical to what is committed here — the seeds
-in `mantel_test`, `mantel_compare`, `partial_mantel`, `robustness` and
-`pca_control` are fixed.
+in the Mantel and bootstrap routines are fixed.
 
 ## Building the preprint PDF
 
 ```bash
+cd paper
 python build_latex.py preprint_EN.md
 ```
 
@@ -104,9 +98,9 @@ default) and `lualatex`. Auxiliary files are cleaned at the end.
 ## Running the full pipeline from raw audio
 
 ```bash
-# Marine mammals (~780 MB into data/, GPU recommended)
-python download_real.py
-python embed.py && python embed_ast.py && python embed_beats_bio.py
+# Marine mammals (~780 MB into mammals/data/, GPU recommended)
+python mammals/download.py
+python mammals/embed.py && python mammals/embed_ast.py && python mammals/embed_beats_bio.py
 
 # Birds (~480 MB into birds/data/)
 python birds/download_birds.py

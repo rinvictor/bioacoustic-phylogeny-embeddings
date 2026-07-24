@@ -13,10 +13,9 @@ from pathlib import Path
 from collections import defaultdict
 from sklearn.decomposition import PCA
 
-sys.path.insert(0, str(Path(__file__).parent))
+ROOT = Path(__file__).parent.parent
+sys.path.insert(0, str(ROOT / "mammals"))
 from mantel_test import SCIENTIFIC, divergence_time, mantel_test
-
-BASE = Path(__file__).parent
 
 
 def run(meta_csv, emb_dir, models, target_dim, phylo_fn, label, name_map=None):
@@ -63,14 +62,14 @@ def run(meta_csv, emb_dir, models, target_dim, phylo_fn, label, name_map=None):
 
 if __name__ == "__main__":
     # Mamíferos marinos
-    run(BASE / "meta/metadata.csv", BASE / "embeddings",
+    run(ROOT / "mammals/meta/metadata.csv", ROOT / "mammals/embeddings",
         [("mfcc", 105), ("ast", 768), ("clap", 512), ("beats_bio", 768)],
         105, divergence_time, "MAMÍFEROS MARINOS (32 especies)",
         name_map=lambda s: SCIENTIFIC.get(s, s.replace("_", " ")))
 
     # Aves (filogenia Jetz)
-    sys.path.insert(0, str(BASE / "birds"))
+    sys.path.insert(0, str(ROOT / "birds"))
     import jetz_phylo
-    run(BASE / "birds/meta/metadata.csv", BASE / "birds/embeddings",
+    run(ROOT / "birds/meta/metadata.csv", ROOT / "birds/embeddings",
         [("mfcc", 102), ("ast", 768), ("clap", 512), ("beats_bio", 768), ("birdnet", 1024)],
         102, jetz_phylo.divergence_time, "AVES (20 especies, Jetz)")

@@ -21,7 +21,7 @@ from collections import defaultdict
 
 BASE = Path(__file__).parent
 ROOT = BASE.parent
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "mammals"))
 sys.path.insert(0, str(BASE))
 
 from mantel_test import mantel_test, pearson_upper          # maquinaria reutilizada

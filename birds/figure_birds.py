@@ -17,7 +17,7 @@ from collections import defaultdict
 
 BASE = Path(__file__).parent
 ROOT = BASE.parent
-sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(BASE))
+sys.path.insert(0, str(ROOT / "mammals")); sys.path.insert(0, str(BASE))
 from mantel_test import mantel_test, pearson_upper
 import taxonomy as tx
 
@@ -116,7 +116,9 @@ def main():
                  arrowprops=dict(arrowstyle="->", color="#e3b341"))
 
     fig.tight_layout()
-    out = ROOT / "figures" / "12_birds_crosstaxon.png"
+    out_dir = BASE / "figures"
+    out_dir.mkdir(exist_ok=True)
+    out = out_dir / "12_birds_crosstaxon.png"
     fig.savefig(out, dpi=140, bbox_inches="tight", facecolor=DARK)
     plt.close(fig)
     print(f"[figure_birds] -> {out}")

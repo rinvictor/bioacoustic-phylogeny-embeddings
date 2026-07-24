@@ -29,10 +29,12 @@ from scipy.cluster.hierarchy import linkage, dendrogram
 from scipy.spatial.distance import squareform
 
 BASE = Path(__file__).parent
+ROOT = BASE.parent
 OUT = BASE / "figures_en"
 OUT.mkdir(exist_ok=True)
-sys.path.insert(0, str(BASE))
-sys.path.insert(0, str(BASE / "birds"))
+sys.path.insert(0, str(ROOT / "mammals"))
+sys.path.insert(0, str(ROOT / "analysis"))
+sys.path.insert(0, str(ROOT / "birds"))
 
 from mantel_compare import load_centroids, cosine_dist_matrix, build_phylo_matrix, bootstrap_ci
 from mantel_test import SCIENTIFIC, TAXONOMY_GROUP, GROUP_COLOR, mantel_test
@@ -95,8 +97,8 @@ def _compute_marine():
 # ── Figure 1: acoustic space (dendrogram + UMAP) ─────────────────────────────
 def fig1_acoustic_space():
     import umap
-    emb = np.load(BASE / "embeddings/clap_embeddings.npy")
-    rows = list(csv.DictReader(open(BASE / "meta/metadata.csv")))
+    emb = np.load(ROOT / "mammals/embeddings/clap_embeddings.npy")
+    rows = list(csv.DictReader(open(ROOT / "mammals/meta/metadata.csv")))
     by_sp = defaultdict(list)
     for i, r in enumerate(rows):
         by_sp[r["species_label"]].append(i)
@@ -235,7 +237,7 @@ def fig3_scatters(species, sci, D_phylo, res):
 
 # ── Figure 4: partial Mantel + correlation diagram ───────────────────────────
 def fig4_partial_mantel():
-    path = BASE / "meta" / "partial_mantel_results.json"
+    path = ROOT / "mammals" / "meta" / "partial_mantel_results.json"
     if not path.exists():
         print(f"[fig 4] SKIP: {path} missing (run partial_mantel.py first)")
         return

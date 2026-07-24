@@ -20,13 +20,14 @@ from pathlib import Path
 from collections import defaultdict
 
 import sys
-sys.path.insert(0, str(Path(__file__).parent))
+ROOT = Path(__file__).parent.parent
+sys.path.insert(0, str(ROOT / "mammals"))
 from mantel_test import (
     SCIENTIFIC, TAXONOMY_GROUP, GROUP_COLOR,
     divergence_time, mantel_test, pearson_upper
 )
 
-BASE = Path(__file__).parent
+BASE = ROOT / "mammals"
 FIGS = BASE / "figures"
 FIGS.mkdir(exist_ok=True)
 
