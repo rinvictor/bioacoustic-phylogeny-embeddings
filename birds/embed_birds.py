@@ -3,7 +3,7 @@ Extract embeddings from the bird clips for the five models and save them to
 birds/embeddings/<model>_embeddings.npy (N x dim, aligned with meta/metadata.csv).
 
 Models:
-  mfcc        105d  librosa (hand-crafted baseline)
+  mfcc        102d  librosa (hand-crafted baseline)
   ast         768d  MIT/ast-finetuned-audioset-10-10-0.4593
   clap        512d  laion/clap-htsat-unfused
   beats_bio   768d  esp_aves2_naturelm_audio_v1_beats (via avex)

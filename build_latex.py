@@ -45,7 +45,7 @@ def build_pre_md(src: Path) -> Path:
         elif re.match(r"\*\*(Corresponding author|Correo)", ln):
             email = ln.split(":", 1)[1].strip().strip("*").strip()
         elif ln.startswith("**Keywords") or ln.startswith("**Palabras clave"):
-            keywords = ln.split(":", 1)[1].strip()
+            keywords = ln.split(":", 1)[1].strip().strip("*").strip()
 
     m_abs = re.search(r"## (?:Abstract|Resumen)\s*\n+(.+?)\n+---", raw, re.S)
     abstract = _sub(m_abs.group(1).strip()) if m_abs else ""
@@ -63,7 +63,7 @@ def build_pre_md(src: Path) -> Path:
     yaml = (
         "---\n"
         f'title: "{title}"\n'
-        f'author: "Victor Rincon^[Independent Researcher; {email}]"\n'
+        f'author: "Víctor Rincón Yepes^[Independent Researcher; {email}]"\n'
         'date: ""\n'
         "abstract: |\n"
     )
@@ -80,6 +80,99 @@ def run(cmd: list) -> None:
         print("Command failed:", " ".join(cmd), file=sys.stderr)
         print(result.stdout[-1000:] + result.stderr[-1000:], file=sys.stderr)
         sys.exit(result.returncode)
+
+
+def clean_tables(tex_path: Path) -> None:
+    """Rewrite pandoc's p{...}+minipage tables into plain booktabs longtables.
+
+    Pandoc wraps every header cell in a \\begin{minipage}...\\end{minipage} and
+    declares fractional-width columns whenever any cell is long. That produces
+    the visible cell borders the endorser flagged. We collapse those blocks to
+    simple @{}lllll...@{} columns (booktabs already present in the header/foot).
+    """
+    text = tex_path.read_text(encoding="utf-8")
+
+    def _rewrite(match):
+        block = match.group(0)
+        n_cols = block.count(r">{\raggedright\arraybackslash}p{")
+        header_cells = re.findall(
+            r"\\begin\{minipage\}\[b\]\{\\linewidth\}\\raggedright\s*(.+?)\s*\\end\{minipage\}",
+            block, re.S)
+        header = " & ".join(c.strip() for c in header_cells) + r" \\"
+
+        preamble = "@{}" + "l" * n_cols + "@{}"
+        new_open = r"\begin{longtable}[]{" + preamble + "}"
+        new_head = "\\toprule\\noalign{}\n" + header + "\n\\midrule\\noalign{}"
+
+        # Rebuild the block with plain string operations (avoids re.sub escape headaches)
+        old_open = re.search(r"\\begin\{longtable\}\[\]\{@\{\}.*?@\{\}\}", block, re.S).group(0)
+        block = block.replace(old_open, new_open, 1)
+        old_head = re.search(r"\\toprule\\noalign\{\}.*?\\midrule\\noalign\{\}", block, re.S).group(0)
+        block = block.replace(old_head, new_head, 1)
+        return block
+
+    # Match longtable blocks that use the p{...}+minipage layout.
+    # The `p{...}` contains nested braces (e.g. \real{0.1667}), so we scan for
+    # the raggedright signature and take everything up to \end{longtable}.
+    pattern = re.compile(
+        r"\\begin\{longtable\}\[\]\{@\{\}\s*"
+        r"(?:>\{\\raggedright\\arraybackslash\}p\{\(\\columnwidth[^\n]+\}\s*)+"
+        r"@\{\}\}.*?\\end\{longtable\}",
+        re.S)
+    text = pattern.sub(_rewrite, text)
+
+    # Group each longtable followed by a "\textbf{Table N.} caption" paragraph
+    # into a single `table` environment. The tabular sits centred at the top
+    # and the caption flows flush-left below it (figure-like convention: the
+    # legend goes under the visual).
+    table_group = re.compile(
+        r"(\\begin\{longtable\}\[\][^\n]*.*?\\end\{longtable\})"
+        r"\n\n(\\textbf\{Table\s+\d+\.\}(?:.*?))"     # caption paragraph
+        r"(?=\n\n)",                                   # ends at blank line
+        re.S)
+
+    def _wrap(m):
+        table = m.group(1).replace("\\begin{longtable}[]", "\\begin{tabular}") \
+                          .replace("\\end{longtable}", "\\end{tabular}")
+        table = re.sub(r"\\noalign\{\}", "", table)
+        table = re.sub(r"\n\\endhead\b", "", table)
+        table = re.sub(r"\n\\endlastfoot\b", "", table)
+        table = re.sub(r"\n\\bottomrule\n", "\n", table)
+        table = table.replace("\\end{tabular}", "\\bottomrule\n\\end{tabular}")
+        caption = m.group(2).strip().replace("\n", " ")
+        return (
+            "\\begin{table}[!ht]\n"
+            "\\begingroup\\centering\n"
+            f"{table}\n"
+            "\\par\\endgroup\n"
+            "\\smallskip\n"
+            f"{caption}\n"
+            "\\end{table}"
+        )
+
+    text = table_group.sub(_wrap, text)
+
+    # Force figures and tables to appear exactly where they are declared in
+    # the source (option [H] from the `float` package). Without this LaTeX
+    # treats them as floats and often pushes them to a page far from the
+    # paragraph that introduces them.
+    text = text.replace(r"\begin{figure}", r"\begin{figure}[H]")
+    text = re.sub(r"\\begin\{figure\}\[H\]\[[^\]]*\]", r"\\begin{figure}[H]", text)
+    text = re.sub(r"\\begin\{table\}\[[^\]]*\]", r"\\begin{table}[H]", text)
+
+    # Long identifiers wrapped in \texttt{...} cannot be hyphenated and cause
+    # overfull hboxes (e.g. "watkins-marine-mammal-sound-database-full-cuts").
+    # Convert any \texttt{...} whose payload is longer than 20 chars into
+    # \path{...} from the `url` package (loaded by hyperref), which does allow
+    # line breaks after "-" and "/".
+    def _long_ttt(m):
+        payload = m.group(1)
+        if len(payload) > 20 and ("/" in payload or "-" in payload):
+            return "\\path{" + payload + "}"
+        return m.group(0)
+    text = re.sub(r"\\texttt\{([^{}]+)\}", _long_ttt, text)
+
+    tex_path.write_text(text, encoding="utf-8")
 
 
 def main(argv: list) -> None:
@@ -100,8 +193,10 @@ def main(argv: list) -> None:
     pre_md = build_pre_md(src)
     tex = src.with_suffix(".tex")
     run(["pandoc", str(pre_md), "-s", "-t", "latex",
+         "--shift-heading-level-by=-1",
          "--template", str(template), "-o", str(tex)])
     pre_md.unlink()
+    clean_tables(tex)
     print(f"[build] {src} -> {tex}")
 
     if args.tex:

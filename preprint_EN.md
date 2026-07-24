@@ -1,12 +1,12 @@
 # Phylogenetic signal in marine mammal and bird vocalizations captured by audio foundation models: the limited benefit of domain-specific pretraining
 
-**Victor Rincon**¹
+**Víctor Rincón Yepes**¹
 
 ¹ *Independent Researcher*
 
 **Corresponding author:** rinvictor@gmail.com
 
-**Keywords:** bioacoustics, phylogenetic signal, foundation models, Mantel test, cetaceans, pinnipeds, birds, BirdNET, CLAP, BEATs, audio embeddings
+**Keywords:** audio foundation models, pretrained audio representations, audio embeddings, deep learning, representation learning, contrastive learning, transformers, bioacoustics, phylogenetic signal, comparative bioacoustics
 
 ---
 
@@ -24,7 +24,7 @@ The observed signal is also not explained by the cetacean--pinniped dichotomy, w
 
 Extreme examples of acoustic convergence (Bearded Seal $\times$ Northern Right Whale; 90 Myr divergence, cosine distance 0.098) and divergence (Leopard Seal $\times$ Weddell Seal; 10 Myr divergence, cosine distance 0.773) illustrate how ecological pressures and lineage-specific evolution can decouple acoustic similarity from phylogenetic relatedness.
 
-To assess whether these findings generalize beyond marine mammals, we repeated the analysis on 20 bird species (607 recordings across eight orders) and additionally evaluated BirdNET, a classifier trained on approximately 6,000 bird species. Using the time-calibrated bird phylogeny of Jetz et al. (2012), the general-purpose foundation models again recovered strong phylogenetic signal (AST $r = 0.55$, CLAP $r = 0.52$; $p < 0.001$). Surprisingly, neither BirdNET nor the bioacoustic BEATs-bio model outperformed the general-purpose models ($r \approx 0.32$--0.36), and the differences among foundation models were not statistically significant, although all substantially exceeded the MFCC baseline.
+To assess whether these findings generalize beyond marine mammals, we repeated the analysis on 20 bird species (607 recordings across seven orders) and additionally evaluated BirdNET, a classifier trained on approximately 6,000 bird species. Using the time-calibrated bird phylogeny of Jetz et al. (2012), the general-purpose foundation models again recovered strong phylogenetic signal (AST $r = 0.55$, CLAP $r = 0.52$; $p < 0.001$). Surprisingly, neither BirdNET nor the bioacoustic BEATs-bio model outperformed the general-purpose models ($r \approx 0.32$--0.36), and the differences among foundation models were not statistically significant, although all substantially exceeded the MFCC baseline.
 
 Overall, our results show that pretrained audio representations encode evolutionary information across two independent radiations. They also suggest that domain-specific pretraining is not required to recover phylogenetic signal and may even reduce it. General-purpose audio models performed at least as well as models specialized for bioacoustics or birds. Finally, we discuss several possible explanations, including differences in training objectives, model architecture, and training-data diversity, and propose a controlled fine-tuning experiment to disentangle their respective contributions.
 
@@ -52,7 +52,7 @@ We used the Watkins Marine Mammal Sound Database via HuggingFace (`confit/wmms-p
 
 ### 2.2 Acoustic data (birds)
 
-For the cross-taxon replication we selected 20 bird species from eight orders: Passeriformes, Cuculiformes, Bucerotiformes, Coraciiformes, Accipitriformes, Columbiformes, and Charadriiformes (Table S2). The set spans a wide range of divergence depths, from three congeneric *Turdus* thrushes to inter-order splits close to 80 Myr, without leaving the well-characterised parts of the phylogeny. Focal recordings came from the BirdCLEF 2023 metadata (Kahl et al., 2023) and were downloaded from xeno-canto (www.xeno-canto.org), keeping only recordings rated 2.5 or better. This left 607 recordings (15 to 35 per species, median 35), resampled to 32 kHz.
+For the cross-taxon replication we selected 20 bird species from seven orders: Passeriformes, Cuculiformes, Bucerotiformes, Coraciiformes, Accipitriformes, Columbiformes, and Charadriiformes (Table S2). The set spans a wide range of divergence depths, from three congeneric *Turdus* thrushes to inter-order splits close to 80 Myr, without leaving the well-characterised parts of the phylogeny. Focal recordings came from the BirdCLEF 2023 metadata (Kahl et al., 2023) and were downloaded from xeno-canto (www.xeno-canto.org), keeping only recordings rated 2.5 or better. This left 607 recordings (15 to 35 per species, median 35), resampled to 32 kHz.
 
 ### 2.3 Audio representations
 
@@ -92,19 +92,13 @@ To ask whether the acoustic--phylogenetic correlation is really just dominant fr
 
 Hierarchical clustering of the CLAP centroids produces a dendrogram whose first split does not follow the textbook Mysticeti/Odontoceti division (Figure 1a). Instead, species separate by frequency regime. Low-frequency baleen whales cluster together; high-frequency dolphins cluster together; and two pinnipeds, the bearded seal and the harp seal, sit with the baleen whales rather than with the other seals. The UMAP projection (Figure 1b; McInnes et al., 2018) shows the same thing more geographically: a gradient ordered by call frequency, from the fin whale at one extreme to the high-frequency dolphins at the other, with pinnipeds scattered along it according to what they sound like rather than what they are.
 
-![Acoustic space of 32 marine mammal species in CLAP embeddings. (a) Hierarchical dendrogram (Ward linkage, cosine distance on L2-normalised centroids), coloured by taxonomic group. The first split follows frequency, not the Mysticeti/Odontoceti division. (b) UMAP projection of the same centroids (n_neighbors = 8, min_dist = 0.25, cosine metric).](figures_en/01_acoustic_stacked.png){width=100%}
+![Acoustic space of 32 marine mammal species in CLAP embeddings. (a) Hierarchical dendrogram (Ward linkage, cosine distance on L2-normalised centroids), coloured by taxonomic group. The first split follows frequency, not the Mysticeti/Odontoceti division. (b) UMAP projection of the same centroids (n_neighbors = 8, min_dist = 0.25, cosine metric).](figures_en/01_acoustic_stacked.png){width=80%}
 
 ### 3.2 Foundation models recover the signal; MFCC does not
 
 Mantel results are summarised in Table 1 and shown in Figures 2 and 3. MFCC features find no signal on the full 32-species matrix (r = 0.040, p = 0.338). The three foundation models do: BEATs-bio r = 0.443, CLAP r = 0.410, AST r = 0.385 (all p $\leq$ 0.003). The scatter plots (Figure 3) make the difference visible. For MFCC the cloud is flat. For the foundation models cosine distance rises with divergence time, with the largest step between within-clade pairs and the cetacean--pinniped pairs at 90 Myr.
 
 ![Mantel r for each representation against phylogenetic distance across 32 marine mammal species, with 95% bootstrap confidence intervals. Significance from 9,999 permutations (\*\*\* p < 0.001, \*\* p < 0.01, ns not significant). The three foundation models are statistically indistinguishable from one another, but each clearly exceeds MFCC.](figures_en/08b_bars.png){width=72%}
-
-The three foundation models are not distinguishable from one another at this sample size. Their bootstrap intervals overlap heavily, and the paired-bootstrap intervals on $\Delta r$ all cross zero. What is unambiguous is the gap between any foundation model and MFCC. That gap also holds up under a matched-dimensionality control. After PCA-projecting each foundation embedding down to 105 dimensions, the Mantel r drops to between 0.20 and 0.26, while MFCC stays at 0.04. That is still a five- to sixfold difference. So the foundation advantage is not an artefact of embedding size. The absolute value of the correlation does depend on dimensionality (it roughly halves under projection), which implies that the signal is distributed across a subspace wider than 105 dimensions.
-
-![Pairwise cosine distance against phylogenetic distance for each representation (points coloured by taxonomic group; dashed line is the least-squares fit). The MFCC cloud is flat; the three foundation models show a positive slope.](figures_en/08a_scatters_stacked.png){width=100%}
-
-**Table 1.** Mantel results for four representations against phylogenetic distance across 32 marine mammal species (496 pairs).
 
 | Representation | Dimensions | r | p | R² (%) | 95% CI |
 |---|---|---|---|---|---|
@@ -113,7 +107,12 @@ The three foundation models are not distinguishable from one another at this sam
 | CLAP | 512 | 0.410 | <0.001 | 16.8 | [0.26, 0.65] |
 | BEATs-bio | 768 | 0.443 | <0.001 | 19.6 | [0.32, 0.68] |
 
-*p-values from 9,999 permutations; CIs from 2,000 species resamplings.*
+**Table 1.** Mantel results for four representations against phylogenetic distance across 32 marine mammal species (496 pairs). *p-values from 9,999 permutations; 95% confidence intervals from 2,000 species resamplings.*
+
+The three foundation models are not distinguishable from one another at this sample size. Their bootstrap intervals overlap heavily, and the paired-bootstrap intervals on $\Delta r$ all cross zero. What is unambiguous is the gap between any foundation model and MFCC. That gap also holds up under a matched-dimensionality control. After PCA-projecting each foundation embedding down to 105 dimensions, the Mantel r drops to between 0.20 and 0.26, while MFCC stays at 0.04. That is still a five- to sixfold difference. So the foundation advantage is not an artefact of embedding size. The absolute value of the correlation does depend on dimensionality (it roughly halves under projection), which implies that the signal is distributed across a subspace wider than 105 dimensions.
+
+![Pairwise cosine distance against phylogenetic distance for each representation (points coloured by taxonomic group; dashed line is the least-squares fit). The MFCC cloud is flat; the three foundation models show a positive slope.](figures_en/08a_scatters_stacked.png){width=80%}
+
 
 ### 3.3 The signal is stronger within cetaceans, and it is not the pinniped split
 
@@ -137,13 +136,11 @@ The opposite pattern, close in the tree but far in sound, belongs to the leopard
 
 The bird analysis reproduces the main result and adds an unexpected wrinkle (Figure 5, Table 2). Under the Jetz et al. (2012) phylogeny the general-purpose models again recover strong signal, with AST r = 0.549 and CLAP r = 0.521 (both p < 0.001, R² near 30%). Those are actually higher than the marine mammal full-matrix values. MFCC is again the weakest (r = 0.210, p = 0.029).
 
-The unexpected part is what happens to the two domain-adapted models. Neither BEATs-bio (r = 0.318) nor BirdNET (r = 0.361) beats the general-purpose AST and CLAP. Both come in at roughly half the R² of the general-purpose ones. A paired bootstrap confirms that all four foundation models beat MFCC (for example AST − MFCC $\Delta r$ = +0.36, 95% CI [+0.20, +0.55]), but no two foundation models differ significantly from each other, BirdNET included. A network trained end-to-end to tell 6,000 bird species apart produced embeddings that were no better, and by the point estimate slightly worse, at recovering avian phylogeny than a transformer trained on general environmental audio.
-
-![Cross-taxon comparison. (a) Mantel r for five representations against the Jetz et al. (2012) phylogeny across 20 bird species, with 95% bootstrap intervals (\*\*\* p < 0.001, \*\* p < 0.01, \* p < 0.05). (b) Mantel r for marine mammals (32 species) and birds (20 species) side by side for the four shared representations, plus the bird specialist BirdNET (birds only). The general-purpose models lead in both groups; the domain-adapted models do not.](figures_en/12_crosstaxon_stacked.png){width=100%}
+The unexpected part is what happens to the two domain-adapted models. Neither BEATs-bio (r = 0.318) nor BirdNET (r = 0.361) beats the general-purpose AST and CLAP. Both come in at roughly half the R² of the general-purpose ones. A paired bootstrap confirms that all four foundation models beat MFCC (for example $\Delta r$(AST, MFCC) = +0.36, 95% CI [+0.20, +0.55]), but no two foundation models differ significantly from each other, BirdNET included. A network trained end-to-end to tell 6,000 bird species apart produced embeddings that were no better, and by the point estimate slightly worse, at recovering avian phylogeny than a transformer trained on general environmental audio.
 
 The signal survives the frequency control here as well (BirdNET r = 0.361 $\rightarrow$ 0.343, retaining 90% of the R², p = 0.015). Unlike in marine mammals, the within-clade signal is weak: restricted to the 11 passerines the Mantel r ranges from −0.05 to 0.27 across models, all with p > 0.09. This still holds under the molecular phylogeny, so it is not an artefact of a coarse tree. Two things probably compound. First, n = 11 is small. Second, oscine passerines learn their songs, and vocal learning is expected to erode phylogenetic signal at shallow depths (Arato & Fitch, 2021). The avian signal, then, rests mostly on the deep differences between orders.
 
-**Table 2.** Mantel results for five representations against the Jetz et al. (2012) phylogeny across 20 bird species (190 pairs).
+![Cross-taxon comparison. (a) Mantel r for five representations against the Jetz et al. (2012) phylogeny across 20 bird species, with 95% bootstrap intervals (\*\*\* p < 0.001, \*\* p < 0.01, \* p < 0.05). (b) Mantel r for marine mammals (32 species) and birds (20 species) side by side for the four shared representations, plus the bird specialist BirdNET (birds only). The general-purpose models lead in both groups; the domain-adapted models do not.](figures_en/12_crosstaxon_stacked.png){width=80%}
 
 | Representation | Dimensions | Training objective | r | p | R² (%) |
 |---|---|---|---|---|---|
@@ -153,7 +150,7 @@ The signal survives the frequency control here as well (BirdNET r = 0.361 $\righ
 | BEATs-bio | 768 | self-supervised (bioacoustics) | 0.318 | 0.014 | 10.1 |
 | BirdNET | 1024 | supervised classification (\~6,000 birds) | 0.361 | 0.009 | 13.1 |
 
-*p-values from 9,999 permutations.*
+**Table 2.** Mantel results for five representations against the Jetz et al. (2012) phylogeny across 20 bird species (190 pairs). *p-values from 9,999 permutations.*
 
 ---
 

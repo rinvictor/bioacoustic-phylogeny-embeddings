@@ -37,8 +37,23 @@ sys.path.insert(0, str(BASE / "birds"))
 from mantel_compare import load_centroids, cosine_dist_matrix, build_phylo_matrix, bootstrap_ci
 from mantel_test import SCIENTIFIC, TAXONOMY_GROUP, GROUP_COLOR, mantel_test
 
-# ── Style ────────────────────────────────────────────────────────────────────
-DARK, PANEL, GRID, TEXT, MUTED = "#0d1117", "#161b22", "#21262d", "#e6edf3", "#8b949e"
+# ── Style (light theme for academic preprint) ────────────────────────────────
+DARK = "white"          # figure/axes background
+PANEL = "#f5f5f5"       # legend/panel background
+GRID = "#dddddd"        # axis grid and spines
+TEXT = "black"          # titles and body text
+MUTED = "#333333"       # labels, ticks, muted annotations
+plt.rcParams.update({
+    "font.family": "serif",
+    "font.size": 11,
+    "axes.edgecolor": GRID,
+    "axes.labelcolor": TEXT,
+    "xtick.color": MUTED,
+    "ytick.color": MUTED,
+    "axes.titlecolor": TEXT,
+    "savefig.facecolor": "white",
+    "figure.facecolor": "white",
+})
 
 # Taxonomy label translations (source labels are in Spanish).
 GROUP_EN = {"Misticeto": "Mysticete", "Delfínido": "Delphinid",
@@ -118,10 +133,23 @@ def fig1_acoustic_space():
                    n_components=2, random_state=42).fit_transform(C)
     ax2 = fig.add_subplot(gs[1]); ax2.set_facecolor(DARK)
     ax2.scatter(xy[:, 0], xy[:, 1], c=colors, s=110, alpha=0.9,
-                edgecolors=DARK, linewidths=0.8, zorder=3)
-    for i, lbl in enumerate(labels):
-        ax2.annotate(lbl, (xy[i, 0], xy[i, 1]), fontsize=8, color=TEXT,
-                     xytext=(4, 3), textcoords="offset points", alpha=0.9)
+                edgecolors="white", linewidths=1.2, zorder=3)
+    # Give the axes some breathing room so labels near the edges do not overflow
+    xr = xy[:, 0].max() - xy[:, 0].min()
+    yr = xy[:, 1].max() - xy[:, 1].min()
+    ax2.set_xlim(xy[:, 0].min() - 0.08 * xr, xy[:, 0].max() + 0.18 * xr)
+    ax2.set_ylim(xy[:, 1].min() - 0.10 * yr, xy[:, 1].max() + 0.10 * yr)
+
+    # Use adjustText to place labels without overlapping and keep them inside the axes
+    from adjustText import adjust_text
+    texts = [ax2.text(xy[i, 0], xy[i, 1], lbl, fontsize=8, color=TEXT, zorder=4)
+             for i, lbl in enumerate(labels)]
+    adjust_text(
+        texts, ax=ax2,
+        arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.4, alpha=0.6),
+        expand=(1.1, 1.2), force_text=(0.4, 0.6), force_static=(0.3, 0.4),
+    )
+
     ax2.set_title("(b) UMAP projection (n_neighbors = 8, min_dist = 0.25)",
                   color=TEXT, fontsize=13, loc="left")
     ax2.tick_params(colors=MUTED)
@@ -144,14 +172,27 @@ def fig2_bars(res):
     cols = [c for *_, c in MODELS]
     lo = [max(0, res[k]["r"] - res[k]["lo"]) for k, *_ in MODELS]
     hi = [max(0, res[k]["hi"] - res[k]["r"]) for k, *_ in MODELS]
-    bars = ax.bar(labs, rs, color=cols, alpha=0.85, width=0.6, zorder=3)
-    ax.errorbar(labs, rs, yerr=[lo, hi], fmt="none", color=TEXT, capsize=7, lw=1.5, zorder=4)
+    bars = ax.bar(labs, rs, color=cols, alpha=0.85, width=0.6, zorder=2)
+    # Draw errorbars last (high zorder) so their vertical line is not clipped by the bars.
+    _, caps, _ = ax.errorbar(labs, rs, yerr=[lo, hi], fmt="none", color="black",
+                              capsize=7, lw=1.8, zorder=5)
+    for c in caps:
+        c.set_zorder(5)
+    tops = [res[k]["hi"] for k, *_ in MODELS]
     for b, (k, *_) in zip(bars, MODELS):
-        ax.text(b.get_x() + b.get_width() / 2, res[k]["r"] + 0.008,
+        ax.text(b.get_x() + b.get_width() / 2, res[k]["hi"] + 0.015,
                 f"r = {res[k]['r']:.3f}\n{_sig(res[k]['p'])}", ha="center", va="bottom",
-                color=TEXT, fontsize=11, path_effects=[pe.withStroke(linewidth=2, foreground=DARK)])
+                color=TEXT, fontsize=11, zorder=6)
     ax.axhline(0, color=MUTED, lw=0.8)
-    ax.set_ylim(0, max(rs) * 1.4)
+    # Include the lower bound of every CI (MFCC dips below 0, showing the CI
+    # crosses zero — the reason it comes out non-significant).
+    bottoms = [res[k]["lo"] for k, *_ in MODELS]
+    ymin = min(0, min(bottoms))
+    ax.set_ylim(ymin - 0.05 if ymin < 0 else 0, max(tops) * 1.18)
+    if ymin < 0:
+        # Force a -0.1 tick so a reader can immediately locate the CI below zero
+        import numpy as _np
+        ax.set_yticks(_np.arange(-0.1, max(tops) * 1.18 + 0.05, 0.1))
     ax.set_ylabel("Mantel r  (acoustic vs phylogenetic distance)", color=MUTED, fontsize=11)
     ax.set_title("Phylogenetic signal by representation — marine mammals (32 species)",
                  color=TEXT, fontsize=13)
@@ -170,7 +211,7 @@ def fig3_scatters(species, sci, D_phylo, res):
     xs = D_phylo[iu]
     cpt = [GROUP_COLOR[TAXONOMY_GROUP.get(sci[i], "Delfínido")] for i in iu[0]]
     xl = np.linspace(xs.min(), xs.max(), 100)
-    fig, axes = plt.subplots(4, 1, figsize=(11, 16), facecolor=DARK)
+    fig, axes = plt.subplots(4, 1, figsize=(11, 13), facecolor=DARK)
     for ax, (k, lab, dim, c) in zip(axes, MODELS):
         ys = res[k]["D"][iu]
         ax.set_facecolor(DARK); ax.grid(color=GRID, lw=0.5, alpha=0.5)
@@ -228,33 +269,47 @@ def fig4_partial_mantel():
     ax.set_title("Effect of controlling for dominant frequency", color=TEXT, fontsize=11)
 
     ax2 = axes[1]; ax2.set_facecolor(DARK); ax2.axis("off")
-    ax2.set_xlim(0, 1); ax2.set_ylim(0, 1); ax2.set_aspect("equal")
-    pos = {"CLAP": (0.15, 0.5), "Phylogeny": (0.85, 0.5), "Frequency": (0.5, 0.15)}
+    ax2.set_xlim(-0.05, 1.05); ax2.set_ylim(-0.05, 1.05); ax2.set_aspect("equal")
+    pos = {"CLAP": (0.22, 0.60), "Phylogeny": (0.78, 0.60), "Frequency": (0.50, 0.22)}
     ncol = {"CLAP": "#58a6ff", "Phylogeny": "#3fb950", "Frequency": "#f97316"}
-    for name, (x, y) in pos.items():
-        ax2.add_patch(plt.Circle((x, y), 0.1, color=ncol[name], alpha=0.85, zorder=3))
-        ax2.text(x, y, name, ha="center", va="center", color="white",
-                 fontsize=10, fontweight="bold", zorder=4)
+    # Node labels sit outside the small coloured circle: above CLAP/Phylogeny,
+    # below Frequency, so nothing is clipped or crossed by an edge.
+    node_label_pos = {
+        "CLAP":      (0.22, 0.72, "bottom"),
+        "Phylogeny": (0.78, 0.72, "bottom"),
+        "Frequency": (0.50, 0.10, "top"),
+    }
+    R = 0.045  # small filled markers; labels are separate
 
-    def edge(a, b, r_val, color, above=True):
+    import numpy as _np
+    def edge(a, b, r_val, color, offset_y=0.05):
         x1, y1 = pos[a]; x2, y2 = pos[b]
-        ax2.annotate("", xy=(x2, y2), xytext=(x1, y1),
-                     arrowprops=dict(arrowstyle="-", color=color, lw=2.5, alpha=0.7))
+        dx, dy = x2 - x1, y2 - y1
+        d = _np.hypot(dx, dy)
+        ux, uy = dx / d, dy / d
+        sx, sy = x1 + ux * R, y1 + uy * R
+        ex, ey = x2 - ux * R, y2 - uy * R
+        ax2.plot([sx, ex], [sy, ey], color=color, lw=2.2, alpha=0.75, zorder=2)
         mx, my = (x1 + x2) / 2, (y1 + y2) / 2
-        offset = 0.07 if above else -0.07
-        ax2.text(mx, my + offset, f"r = {r_val:.3f}", ha="center", va="center",
-                 color=color, fontsize=10, fontweight="bold",
-                 path_effects=[pe.withStroke(linewidth=2, foreground=DARK)])
+        ax2.text(mx, my + offset_y, f"r = {r_val:.3f}", ha="center", va="center",
+                 color=color, fontsize=10, fontweight="bold", zorder=3,
+                 bbox=dict(facecolor=DARK, edgecolor="none", pad=1.0))
 
-    edge("CLAP", "Phylogeny", r_ab, "#58a6ff", True)
-    edge("CLAP", "Frequency", r_ac, "#f97316", False)
-    edge("Phylogeny", "Frequency", r_bc, "#3fb950", False)
+    edge("CLAP", "Phylogeny", r_ab, "#58a6ff", offset_y=0.04)
+    edge("CLAP", "Frequency", r_ac, "#f97316", offset_y=-0.04)
+    edge("Phylogeny", "Frequency", r_bc, "#3fb950", offset_y=-0.04)
+
+    for name, (x, y) in pos.items():
+        ax2.add_patch(plt.Circle((x, y), R, color=ncol[name], zorder=4))
+        lx, ly, va = node_label_pos[name]
+        ax2.text(lx, ly, name, ha="center", va=va, color=ncol[name],
+                 fontsize=11, fontweight="bold", zorder=5)
+
     sig_partial = _sig(p_partial)
-    ax2.text(0.5, 0.88,
+    ax2.text(0.5, 0.95,
              f"r partial = {r_partial:.3f}  ({sig_partial})\n"
              f"R² retained = {r_partial**2 / r_simple**2 * 100:.1f}%",
-             ha="center", va="center", color=TEXT, fontsize=11, fontweight="bold",
-             path_effects=[pe.withStroke(linewidth=3, foreground=DARK)])
+             ha="center", va="center", color=TEXT, fontsize=11, fontweight="bold")
     ax2.set_title("Correlation diagram", color=TEXT, fontsize=11)
 
     fig.tight_layout()
@@ -281,13 +336,18 @@ def fig5_crosstaxon():
     cols = [res[k]["col"] for k, *_ in fb.MODELS]
     lo = [max(0, res[k]["r"] - res[k]["lo"]) for k, *_ in fb.MODELS]
     hi = [max(0, res[k]["hi"] - res[k]["r"]) for k, *_ in fb.MODELS]
-    bars = ax1.bar(labs, rs, color=cols, alpha=0.85, width=0.6, zorder=3)
-    ax1.errorbar(labs, rs, yerr=[lo, hi], fmt="none", color=TEXT, capsize=7, lw=1.5, zorder=4)
+    bars = ax1.bar(labs, rs, color=cols, alpha=0.85, width=0.6, zorder=2)
+    _, caps5, _ = ax1.errorbar(labs, rs, yerr=[lo, hi], fmt="none", color="black",
+                                capsize=7, lw=1.8, zorder=5)
+    for c in caps5: c.set_zorder(5)
+    tops = [res[k]["hi"] for k, *_ in fb.MODELS]
     for b, (k, *_ ) in zip(bars, fb.MODELS):
-        ax1.text(b.get_x() + b.get_width() / 2, res[k]["r"] + 0.01,
+        ax1.text(b.get_x() + b.get_width() / 2, res[k]["hi"] + 0.02,
                  f"{res[k]['r']:.2f}\n{_sig(res[k]['p'])}", ha="center", va="bottom",
-                 color=TEXT, fontsize=11, path_effects=[pe.withStroke(linewidth=2, foreground=DARK)])
-    ax1.set_ylim(0, max(rs) * 1.4); ax1.axhline(0, color=MUTED, lw=0.8)
+                 color=TEXT, fontsize=11, zorder=6)
+    bottoms1 = [res[k]["lo"] for k, *_ in fb.MODELS]
+    ax1.set_ylim(min(0, min(bottoms1)) - 0.03, max(tops) * 1.18)
+    ax1.axhline(0, color=MUTED, lw=0.8)
     ax1.set_ylabel("Mantel r (birds, 20 species)", color=MUTED, fontsize=11)
     ax1.set_title("(a) Phylogenetic signal by representation — birds",
                   color=TEXT, fontsize=13, loc="left")

@@ -24,3 +24,4 @@ dendropy                    # Newick/Nexus tree parsing (Jetz posterior)
 
 # Optional: dimensionality reduction and interactive visualisation
 umap-learn                  # UMAP projection (Figure 1b, visualize.py)
+adjustText                  # non-overlapping labels in Figure 1b

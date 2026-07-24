@@ -10,14 +10,22 @@
 \usepackage{array}
 \usepackage{calc}
 \usepackage{parskip}
+\usepackage{float}     % gives us [H] to force figures at their exact spot
 \usepackage[hidelinks]{hyperref}
+% Allow long identifiers and URLs to break at "-", "/", ".", "_" so entries
+% like "watkins-marine-mammal-sound-database-full-cuts" and long GitHub URLs
+% wrap gracefully instead of overflowing into the margin.
+\usepackage{url}
+\def\UrlBreaks{\do\-\do\/\do\.\do\_}
+\Urlmuskip=0mu plus 1mu\relax
+\setlength{\emergencystretch}{3em}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \setkeys{Gin}{width=\linewidth,keepaspectratio}
 
 \title{Phylogenetic signal in marine mammal and bird vocalizations
 captured by audio foundation models: the limited benefit of
 domain-specific pretraining}
-\author{Victor Rincon\footnote{Independent Researcher;
+\author{Víctor Rincón Yepes\footnote{Independent Researcher;
   rinvictor@gmail.com}}
 \date{}
 
@@ -76,7 +84,7 @@ lineage-specific evolution can decouple acoustic similarity from
 phylogenetic relatedness.
 
 To assess whether these findings generalize beyond marine mammals, we
-repeated the analysis on 20 bird species (607 recordings across eight
+repeated the analysis on 20 bird species (607 recordings across seven
 orders) and additionally evaluated BirdNET, a classifier trained on
 approximately 6,000 bird species. Using the time-calibrated bird
 phylogeny of Jetz et al.~(2012), the general-purpose foundation models
@@ -97,12 +105,13 @@ differences in training objectives, model architecture, and
 training-data diversity, and propose a controlled fine-tuning experiment
 to disentangle their respective contributions.
 
-\textbf{Keywords:} ** bioacoustics, phylogenetic signal, foundation
-models, Mantel test, cetaceans, pinnipeds, birds, BirdNET, CLAP, BEATs,
-audio embeddings
+\textbf{Keywords:} audio foundation models, pretrained audio
+representations, audio embeddings, deep learning, representation
+learning, contrastive learning, transformers, bioacoustics, phylogenetic
+signal, comparative bioacoustics
 \end{abstract}
 
-\subsection{Introduction}\label{introduction}
+\section{Introduction}\label{introduction}
 
 Animal vocalizations are shaped by three things at once: evolutionary
 history, ecological pressure, and individual learning. Separating them
@@ -157,23 +166,23 @@ is the part of the paper that we found most worth thinking about.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\subsection{Methods}\label{methods}
+\section{Methods}\label{methods}
 
-\subsubsection{Acoustic data (marine
+\subsection{Acoustic data (marine
 mammals)}\label{acoustic-data-marine-mammals}
 
 We used the Watkins Marine Mammal Sound Database via HuggingFace
 (\texttt{confit/wmms-parquet}), supplemented from the full Archive.org
-release (\texttt{watkins-marine-mammal-sound-database-full-cuts}) for
+release (\path{watkins-marine-mammal-sound-database-full-cuts}) for
 species with fewer than 20 clips in the curated set. The final dataset
 held 1,754 recordings across 32 species (Table S1), with at least 23
 clips per species (median 55, maximum 114). Original sample rates were
 preserved (1,000 to 40,000 Hz, most at 22,050 Hz) for dominant-frequency
 estimation. Audio was resampled at each model's input stage.
 
-\subsubsection{Acoustic data (birds)}\label{acoustic-data-birds}
+\subsection{Acoustic data (birds)}\label{acoustic-data-birds}
 
-For the cross-taxon replication we selected 20 bird species from eight
+For the cross-taxon replication we selected 20 bird species from seven
 orders: Passeriformes, Cuculiformes, Bucerotiformes, Coraciiformes,
 Accipitriformes, Columbiformes, and Charadriiformes (Table S2). The set
 spans a wide range of divergence depths, from three congeneric
@@ -184,7 +193,7 @@ downloaded from xeno-canto (www.xeno-canto.org), keeping only recordings
 rated 2.5 or better. This left 607 recordings (15 to 35 per species,
 median 35), resampled to 32 kHz.
 
-\subsubsection{Audio representations}\label{audio-representations}
+\subsection{Audio representations}\label{audio-representations}
 
 For every representation we computed one L2-normalised acoustic centroid
 per species from the L2-normalised per-clip embeddings. Four
@@ -197,19 +206,19 @@ spectral centroid, spectral roll-off, and zero-crossing rate. This gave
 a 105-dimensional feature vector, computed with \emph{librosa} 0.10
 (McFee et al., 2015).
 
-\textbf{AST.} We used \texttt{MIT/ast-finetuned-audioset-10-10-0.4593}
+\textbf{AST.} We used \path{MIT/ast-finetuned-audioset-10-10-0.4593}
 (Gong et al., 2021), a transformer trained on AudioSet (Gemmeke et al.,
 2017) by supervised classification of audio-event tags. Audio was
 resampled to 16 kHz and the pooler output gave a 768-dimensional
 embedding per clip.
 
-\textbf{CLAP.} We used \texttt{laion/clap-htsat-unfused} (Wu et al.,
+\textbf{CLAP.} We used \path{laion/clap-htsat-unfused} (Wu et al.,
 2023), trained on 630,000 audio--text pairs by contrastive learning.
 Audio was resampled to 48 kHz and the audio projection gave a
 512-dimensional embedding.
 
 \textbf{BEATs-bio.} We used
-\texttt{EarthSpeciesProject/esp-aves2-naturelm-audio-v1-beats} (Miron et
+\path{EarthSpeciesProject/esp-aves2-naturelm-audio-v1-beats} (Miron et
 al., 2025), the BEATs encoder (Chen et al., 2023) extracted from
 NatureLM-audio after self-supervised fine-tuning on a large bioacoustic
 corpus. Audio was resampled to 16 kHz and the mean over output frames
@@ -227,7 +236,7 @@ objectives that never see species labels.
 Pairwise acoustic distances were cosine distances between L2-normalised
 centroids, \(d_{ij} = 1 - \hat{c}_i \cdot \hat{c}_j\).
 
-\subsubsection{Phylogenetic distances}\label{phylogenetic-distances}
+\subsection{Phylogenetic distances}\label{phylogenetic-distances}
 
 For marine mammals we built the 32 \(\times\) 32 distance matrix from
 published divergence times: McGowen et al.~(2020) for cetacean pairs,
@@ -252,7 +261,7 @@ splits (Table S2). As a sanity check, this molecular matrix correlates
 at r = 0.96 with a simpler matrix calibrated by taxonomic rank
 (following Prum et al., 2015); all results below use the Jetz matrix.
 
-\subsubsection{Mantel tests}\label{mantel-tests}
+\subsection{Mantel tests}\label{mantel-tests}
 
 For each representation we correlated the acoustic and phylogenetic
 distance matrices with a Mantel test (Mantel, 1967): the Pearson
@@ -266,7 +275,7 @@ Because the representations span very different dimensionalities (105 to
 size, we repeated the entire analysis after projecting every embedding
 to the MFCC dimensionality with PCA fit at the clip level.
 
-\subsubsection{Partial Mantel test}\label{partial-mantel-test}
+\subsection{Partial Mantel test}\label{partial-mantel-test}
 
 To ask whether the acoustic--phylogenetic correlation is really just
 dominant frequency in disguise, we ran a partial Mantel test (Smouse et
@@ -278,9 +287,9 @@ in octaves.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\subsection{Results}\label{results}
+\section{Results}\label{results}
 
-\subsubsection{The shape of the acoustic
+\subsection{The shape of the acoustic
 space}\label{the-shape-of-the-acoustic-space}
 
 Hierarchical clustering of the CLAP centroids produces a dendrogram
@@ -295,9 +304,9 @@ at one extreme to the high-frequency dolphins at the other, with
 pinnipeds scattered along it according to what they sound like rather
 than what they are.
 
-\begin{figure}
+\begin{figure}[H]
 \centering
-\includegraphics[width=1\textwidth,height=\textheight]{figures_en/01_acoustic_stacked.png}
+\includegraphics[width=0.8\textwidth,height=\textheight]{figures_en/01_acoustic_stacked.png}
 \caption{Acoustic space of 32 marine mammal species in CLAP embeddings.
 (a) Hierarchical dendrogram (Ward linkage, cosine distance on
 L2-normalised centroids), coloured by taxonomic group. The first split
@@ -306,7 +315,7 @@ projection of the same centroids (n\_neighbors = 8, min\_dist = 0.25,
 cosine metric).}
 \end{figure}
 
-\subsubsection{Foundation models recover the signal; MFCC does
+\subsection{Foundation models recover the signal; MFCC does
 not}\label{foundation-models-recover-the-signal-mfcc-does-not}
 
 Mantel results are summarised in Table 1 and shown in Figures 2 and 3.
@@ -318,7 +327,7 @@ foundation models cosine distance rises with divergence time, with the
 largest step between within-clade pairs and the cetacean--pinniped pairs
 at 90 Myr.
 
-\begin{figure}
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.72\textwidth,height=\textheight]{figures_en/08b_bars.png}
 \caption{Mantel r for each representation against phylogenetic distance
@@ -328,6 +337,23 @@ intervals. Significance from 9,999 permutations (*** p \textless{}
 models are statistically indistinguishable from one another, but each
 clearly exceeds MFCC.}
 \end{figure}
+
+\begin{table}[H]
+\begingroup\centering
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Representation & Dimensions & r & p & R\(^2\) (\%) & 95\% CI \\
+\midrule
+MFCC & 105 & 0.040 & 0.338 & 0.2 & {[}-0.01, 0.43{]} \\
+AST & 768 & 0.385 & 0.003 & 14.8 & {[}0.26, 0.67{]} \\
+CLAP & 512 & 0.410 & \textless0.001 & 16.8 & {[}0.26, 0.65{]} \\
+BEATs-bio & 768 & 0.443 & \textless0.001 & 19.6 & {[}0.32, 0.68{]} \\
+\bottomrule
+\end{tabular}
+\par\endgroup
+\smallskip
+\textbf{Table 1.} Mantel results for four representations against phylogenetic distance across 32 marine mammal species (496 pairs). \emph{p-values from 9,999 permutations; 95\% confidence intervals from 2,000 species resamplings.}
+\end{table}
 
 The three foundation models are not distinguishable from one another at
 this sample size. Their bootstrap intervals overlap heavily, and the
@@ -342,36 +368,17 @@ does depend on dimensionality (it roughly halves under projection),
 which implies that the signal is distributed across a subspace wider
 than 105 dimensions.
 
-\begin{figure}
+\begin{figure}[H]
 \centering
-\includegraphics[width=1\textwidth,height=\textheight]{figures_en/08a_scatters_stacked.png}
+\includegraphics[width=0.8\textwidth,height=\textheight]{figures_en/08a_scatters_stacked.png}
 \caption{Pairwise cosine distance against phylogenetic distance for each
 representation (points coloured by taxonomic group; dashed line is the
 least-squares fit). The MFCC cloud is flat; the three foundation models
 show a positive slope.}
 \end{figure}
 
-\textbf{Table 1.} Mantel results for four representations against
-phylogenetic distance across 32 marine mammal species (496 pairs).
-
-\begin{longtable}[]{@{}llllll@{}}
-\toprule\noalign{}
-Representation & Dimensions & r & p & R\(^2\) (\%) & 95\% CI \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-MFCC & 105 & 0.040 & 0.338 & 0.2 & {[}-0.01, 0.43{]} \\
-AST & 768 & 0.385 & 0.003 & 14.8 & {[}0.26, 0.67{]} \\
-CLAP & 512 & 0.410 & \textless0.001 & 16.8 & {[}0.26, 0.65{]} \\
-BEATs-bio & 768 & 0.443 & \textless0.001 & 19.6 & {[}0.32, 0.68{]} \\
-\end{longtable}
-
-\emph{p-values from 9,999 permutations; CIs from 2,000 species
-resamplings.}
-
-\subsubsection{The signal is stronger within cetaceans, and it is not
-the pinniped
+\subsection{The signal is stronger within cetaceans, and it is not the
+pinniped
 split}\label{the-signal-is-stronger-within-cetaceans-and-it-is-not-the-pinniped-split}
 
 Every cetacean--pinniped pair was assigned the same 90 Myr, so a large
@@ -393,7 +400,7 @@ Within cetaceans even MFCC becomes significant (r = 0.45, p \textless{}
 distinguish pinnipeds from cetaceans. The foundation models still lead
 by a wide margin within the cetacean clade.
 
-\subsubsection{Frequency does not explain
+\subsection{Frequency does not explain
 it}\label{frequency-does-not-explain-it}
 
 A natural alternative story is that related species share body size,
@@ -405,7 +412,7 @@ moves the CLAP--phylogeny correlation only slightly, from 0.410 to
 0.404, retaining 97\% of the R\(^2\) (Figure 4). Whatever the foundation
 models are picking up, it is not the dominant frequency of the call.
 
-\begin{figure}
+\begin{figure}[H]
 \centering
 \includegraphics[width=1\textwidth,height=\textheight]{figures_en/11_partial_mantel.png}
 \caption{Partial Mantel analysis controlling for dominant frequency. (a)
@@ -416,7 +423,7 @@ bivariate correlations; frequency is weakly related to both the acoustic
 and the phylogenetic distances, so it is not a confound.}
 \end{figure}
 
-\subsubsection{Convergence and
+\subsection{Convergence and
 divergence}\label{convergence-and-divergence}
 
 The species pairs that fall furthest from the regression line are
@@ -441,7 +448,7 @@ calls year-round (Thomas \& Kuechle, 1982); leopard seals produce
 sparse, low-frequency growls (Rogers, 2003). Two Antarctic phocids in
 the same family have ended up at opposite ends of the acoustic space.
 
-\subsubsection{The same pattern in birds, and a surprise about
+\subsection{The same pattern in birds, and a surprise about
 domain-specific
 models}\label{the-same-pattern-in-birds-and-a-surprise-about-domain-specific-models}
 
@@ -456,26 +463,13 @@ The unexpected part is what happens to the two domain-adapted models.
 Neither BEATs-bio (r = 0.318) nor BirdNET (r = 0.361) beats the
 general-purpose AST and CLAP. Both come in at roughly half the R\(^2\)
 of the general-purpose ones. A paired bootstrap confirms that all four
-foundation models beat MFCC (for example AST - MFCC \(\Delta r\) =
+foundation models beat MFCC (for example \(\Delta r\)(AST, MFCC) =
 +0.36, 95\% CI {[}+0.20, +0.55{]}), but no two foundation models differ
 significantly from each other, BirdNET included. A network trained
 end-to-end to tell 6,000 bird species apart produced embeddings that
 were no better, and by the point estimate slightly worse, at recovering
 avian phylogeny than a transformer trained on general environmental
 audio.
-
-\begin{figure}
-\centering
-\includegraphics[width=1\textwidth,height=\textheight]{figures_en/12_crosstaxon_stacked.png}
-\caption{Cross-taxon comparison. (a) Mantel r for five representations
-against the Jetz et al.~(2012) phylogeny across 20 bird species, with
-95\% bootstrap intervals (*** p \textless{} 0.001, ** p \textless{}
-0.01, * p \textless{} 0.05). (b) Mantel r for marine mammals (32
-species) and birds (20 species) side by side for the four shared
-representations, plus the bird specialist BirdNET (birds only). The
-general-purpose models lead in both groups; the domain-adapted models do
-not.}
-\end{figure}
 
 The signal survives the frequency control here as well (BirdNET r =
 0.361 \(\rightarrow\) 0.343, retaining 90\% of the R\(^2\), p = 0.015).
@@ -488,34 +482,25 @@ learn their songs, and vocal learning is expected to erode phylogenetic
 signal at shallow depths (Arato \& Fitch, 2021). The avian signal, then,
 rests mostly on the deep differences between orders.
 
-\textbf{Table 2.} Mantel results for five representations against the
-Jetz et al.~(2012) phylogeny across 20 bird species (190 pairs).
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth,height=\textheight]{figures_en/12_crosstaxon_stacked.png}
+\caption{Cross-taxon comparison. (a) Mantel r for five representations
+against the Jetz et al.~(2012) phylogeny across 20 bird species, with
+95\% bootstrap intervals (*** p \textless{} 0.001, ** p \textless{}
+0.01, * p \textless{} 0.05). (b) Mantel r for marine mammals (32
+species) and birds (20 species) side by side for the four shared
+representations, plus the bird specialist BirdNET (birds only). The
+general-purpose models lead in both groups; the domain-adapted models do
+not.}
+\end{figure}
 
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Representation
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Dimensions
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Training objective
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-r
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-p
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-R\(^2\) (\%)
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
+\begin{table}[H]
+\begingroup\centering
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Representation & Dimensions & Training objective & r & p & R\(^2\) (\%) \\
+\midrule
 MFCC & 102 & --- & 0.210 & 0.029 & 4.4 \\
 AST & 768 & supervised (AudioSet tags) & 0.549 & \textless0.001 &
 30.1 \\
@@ -525,15 +510,18 @@ BEATs-bio & 768 & self-supervised (bioacoustics) & 0.318 & 0.014 &
 10.1 \\
 BirdNET & 1024 & supervised classification (\textasciitilde6,000 birds)
 & 0.361 & 0.009 & 13.1 \\
-\end{longtable}
-
-\emph{p-values from 9,999 permutations.}
+\bottomrule
+\end{tabular}
+\par\endgroup
+\smallskip
+\textbf{Table 2.} Mantel results for five representations against the Jetz et al.~(2012) phylogeny across 20 bird species (190 pairs). \emph{p-values from 9,999 permutations.}
+\end{table}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\subsection{Discussion}\label{discussion}
+\section{Discussion}\label{discussion}
 
-\subsubsection{Learned representations carry evolutionary
+\subsection{Learned representations carry evolutionary
 information}\label{learned-representations-carry-evolutionary-information}
 
 The headline result is that three off-the-shelf audio models, none of
@@ -552,8 +540,8 @@ to 30\% of the variance in acoustic distance travels with phylogenetic
 distance under those representations. Inside the cetacean clade the
 fraction is much higher.
 
-\subsubsection{Domain-specific pretraining does not help, and we cannot
-say why
+\subsection{Domain-specific pretraining does not help, and we cannot say
+why
 yet}\label{domain-specific-pretraining-does-not-help-and-we-cannot-say-why-yet}
 
 The bird experiment was designed to test the domain-specificity
@@ -604,7 +592,7 @@ signal should drop under fine-tuning. If it does not, architecture and
 data become the more likely story. We did not run that experiment and we
 flag it as the natural next step.
 
-\subsubsection{Limitations}\label{limitations}
+\subsection{Limitations}\label{limitations}
 
 Several caveats apply. The marine mammal recordings come from a single
 historical archive spanning several decades and a range of equipment.
@@ -628,7 +616,7 @@ general-purpose models. Nailing down the mechanism will need more
 species, denser sampling within orders, and the fine-tuning experiment
 described in Section 4.2.
 
-\subsubsection{Practical implications}\label{practical-implications}
+\subsection{Practical implications}\label{practical-implications}
 
 For anyone selecting an embedding for comparative work, the practical
 takeaway is not what we expected going in. Any of the three
@@ -639,7 +627,7 @@ analysis. In our setup, in two taxa, it was not.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\subsection{Conclusions}\label{conclusions}
+\section{Conclusions}\label{conclusions}
 
 Audio foundation models recover phylogenetic signal from vocalizations
 in two independent radiations, marine mammals and birds. Classical MFCC
@@ -664,24 +652,23 @@ reason to prefer it for this task.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\subsection{Data and code
-availability}\label{data-and-code-availability}
+\section{Data and code availability}\label{data-and-code-availability}
 
 Marine mammal audio is public from the Watkins database (HuggingFace
 \texttt{confit/wmms-parquet}; Archive.org
-\texttt{watkins-marine-mammal-sound-database-full-cuts}); bird audio is
+\path{watkins-marine-mammal-sound-database-full-cuts}); bird audio is
 from xeno-canto, selected through the BirdCLEF 2023 metadata. Processed
 embeddings, distance matrices, and all analysis code are available at
 \url{https://github.com/rinvictor/bioacoustic-phylogeny-embeddings}.
-Models: CLAP \texttt{laion/clap-htsat-unfused}; AST
-\texttt{MIT/ast-finetuned-audioset-10-10-0.4593}; BEATs-bio
-\texttt{EarthSpeciesProject/esp-aves2-naturelm-audio-v1-beats}; BirdNET
+Models: CLAP \path{laion/clap-htsat-unfused}; AST
+\path{MIT/ast-finetuned-audioset-10-10-0.4593}; BEATs-bio
+\path{EarthSpeciesProject/esp-aves2-naturelm-audio-v1-beats}; BirdNET
 GLOBAL 6K v2.4 (via \texttt{birdnetlib}). Supplementary Tables S1
 (marine mammals) and S2 (birds) list the species, counts, and sources.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\subsection{References}\label{references}
+\section{References}\label{references}
 
 Arato, J., \& Fitch, W. T. (2021). Phylogenetic signal in the
 vocalizations of vocal learning and vocal non-learning birds.

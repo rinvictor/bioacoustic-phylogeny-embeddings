@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "Phylogenetic signal in marine mammal and bird vocalizations captured by audio foundation models: the limited benefit of domain-specific pretraining"
 authors:
-  - family-names: "Rincon"
-    given-names: "Victor"
+  - family-names: "Rincón Yepes"
+    given-names: "Víctor"
     email: "rinvictor@gmail.com"
     affiliation: "Independent Researcher"
 type: article
@@ -22,14 +22,13 @@ abstract: >
   (BEATs-bio, BirdNET) does not improve signal recovery over general-purpose
   audio models.
 keywords:
+  - audio foundation models
+  - pretrained audio representations
+  - audio embeddings
+  - deep learning
+  - representation learning
+  - contrastive learning
+  - transformers
   - bioacoustics
   - phylogenetic signal
-  - foundation models
-  - Mantel test
-  - cetaceans
-  - pinnipeds
-  - birds
-  - BirdNET
-  - CLAP
-  - BEATs
-  - audio embeddings
+  - comparative bioacoustics

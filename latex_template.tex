@@ -10,7 +10,15 @@
 \usepackage{array}
 \usepackage{calc}
 \usepackage{parskip}
+\usepackage{float}     % gives us [H] to force figures at their exact spot
 \usepackage[hidelinks]{hyperref}
+% Allow long identifiers and URLs to break at "-", "/", ".", "_" so entries
+% like "watkins-marine-mammal-sound-database-full-cuts" and long GitHub URLs
+% wrap gracefully instead of overflowing into the margin.
+\usepackage{url}
+\def\UrlBreaks{\do\-\do\/\do\.\do\_}
+\Urlmuskip=0mu plus 1mu\relax
+\setlength{\emergencystretch}{3em}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \setkeys{Gin}{width=\linewidth,keepaspectratio}
 
