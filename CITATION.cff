@@ -11,6 +11,13 @@ year: 2026
 license: MIT
 license-url: "https://opensource.org/licenses/MIT"
 url: "https://github.com/rinvictor/bioacoustic-phylogeny-embeddings"
+identifiers:
+  - type: other
+    value: "arXiv:2607.22458"
+    description: "arXiv preprint"
+  - type: url
+    value: "https://arxiv.org/abs/2607.22458"
+    description: "arXiv abstract page"
 abstract: >
   We test whether large pretrained audio models recover phylogenetic signal in
   animal vocalizations, using Mantel tests across 32 marine mammal species

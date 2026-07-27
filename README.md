@@ -3,7 +3,7 @@
 Code and derived data for the preprint
 
 > **Phylogenetic signal in marine mammal and bird vocalizations captured by audio foundation models: the limited benefit of domain-specific pretraining.**
-> Víctor Rincón Yepes (2026). *Preprint*, arXiv:XXXX.XXXXX.
+> Víctor Rincón Yepes (2026). *Preprint*, arXiv:2607.22458.
 
 We test whether audio foundation models — CLAP, AST, BEATs-bio, and the bird
 specialist BirdNET — recover phylogenetic signal from animal vocalizations,
@@ -136,7 +136,7 @@ Please cite the preprint (see `CITATION.cff` for the machine-readable form):
 
 > Rincón Yepes, V. (2026). *Phylogenetic signal in marine mammal and bird
 > vocalizations captured by audio foundation models: the limited benefit of
-> domain-specific pretraining.* arXiv preprint arXiv:XXXX.XXXXX.
+> domain-specific pretraining.* arXiv preprint arXiv:2607.22458.
 
 ## Licence
 
